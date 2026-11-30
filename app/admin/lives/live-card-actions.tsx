@@ -122,6 +122,20 @@ export function LiveCardActions({
         </Button>
       )}
 
+      {status === "FECHADA" && (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="col-span-full"
+          render={
+            <Link href={`/admin/lives/pedidos/live?id=${liveId}`} />
+          }
+        >
+          Pedidos
+        </Button>
+      )}
+
       {status === "AGENDADA" && (
         <div className="col-span-full space-y-2">
           <form action={openFormAction}>
