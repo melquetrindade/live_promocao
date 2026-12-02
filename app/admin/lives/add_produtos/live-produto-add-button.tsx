@@ -5,6 +5,7 @@ import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { createLiveProduto } from "../../../_actions/create_liveProdutos";
 import type { CreateLiveProdutoState } from "../../../_actions/create_liveProdutos";
 import { Alert } from "../../../components/ui/alert";
+import { CurrencyInput } from "../../../components/ui/currency-input";
 import { Button } from "@/components/ui/button";
 
 type LiveProdutoAddButtonProps = {
@@ -94,12 +95,9 @@ function LiveProdutoDialog({
               >
                 Preço promocional da live
               </label>
-              <input
+              <CurrencyInput
                 id={`preco-live-${produtoId}`}
                 name="precoLive"
-                type="number"
-                min="0"
-                step="0.01"
                 required
                 disabled={pending}
                 className={inputClassName}

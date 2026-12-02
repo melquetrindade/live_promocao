@@ -107,7 +107,9 @@ export async function editProduto(
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2002"
     ) {
-      return { error: "Já existe um produto com esse código de barras." };
+      return {
+        error: "Já existe um produto com esse código de barras nesta empresa.",
+      };
     }
 
     if (

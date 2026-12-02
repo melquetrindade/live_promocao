@@ -78,13 +78,15 @@ export async function createProduto(
     return { error: "A empresa selecionada não existe." };
   }
 
-  const produtoExistente = await db.produto.findUnique({
-    where: { codigoBarras },
+  const produtoExistente = await db.produto.findFirst({
+    where: { codigoBarras, empresaId },
     select: { id: true },
   });
 
   if (produtoExistente) {
-    return { error: "Já existe um produto com esse código de barras." };
+    return {
+      error: "Já existe um produto com esse código de barras nesta empresa.",
+    };
   }
 
   try {
@@ -105,7 +107,9 @@ export async function createProduto(
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2002"
     ) {
-      return { error: "Já existe um produto com esse código de barras." };
+      return {
+        error: "Já existe um produto com esse código de barras nesta empresa.",
+      };
     }
 
     throw error;

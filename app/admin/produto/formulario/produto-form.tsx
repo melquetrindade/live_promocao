@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { Alert } from "@/app/components/ui/alert";
+import { CurrencyInput } from "@/app/components/ui/currency-input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
@@ -152,12 +153,9 @@ export function ProdutoForm({
             <label htmlFor="preco" className="text-sm font-medium">
               Preço
             </label>
-            <input
+            <CurrencyInput
               id="preco"
               name="preco"
-              type="number"
-              min="0"
-              step="0.01"
               required
               defaultValue={initialValues?.preco ?? ""}
               disabled={pending || empresas.length === 0}

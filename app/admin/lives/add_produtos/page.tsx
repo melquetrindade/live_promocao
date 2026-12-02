@@ -53,7 +53,12 @@ async function AuthenticatedAddProdutos({
 
   const live = await db.live.findUnique({
     where: { id: liveId },
-    select: { id: true, nome: true },
+    select: {
+      id: true,
+      nome: true,
+      empresaId: true,
+      empresa: { select: { nome: true } },
+    },
   });
 
   if (!live) {
@@ -65,7 +70,8 @@ async function AuthenticatedAddProdutos({
   const produtos = searchTerm
     ? await db.produto.findMany({
         where: {
-        ativo: true,
+          ativo: true,
+          empresaId: live.empresaId,
           OR: [
             { nome: { contains: searchTerm, mode: "insensitive" } },
             { codigoBarras: { contains: searchTerm, mode: "insensitive" } },
@@ -101,7 +107,7 @@ async function AuthenticatedAddProdutos({
             </h1>
             <p className="mt-2 text-muted-foreground">
               Pesquise produtos para a live “{live.nome}” pelo nome ou código
-              de barras.
+              de barras. Empresa: {live.empresa.nome}.
             </p>
           </div>
         </div>

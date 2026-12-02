@@ -2,6 +2,7 @@
 
 import { useActionState, useCallback, useEffect, useState } from "react";
 import { AlertDialog } from "@base-ui/react/alert-dialog";
+import { ShoppingCart } from "lucide-react";
 import { addLiveCartItem } from "../../../_actions/add_live_cart_item";
 import type { AddLiveCartItemState } from "../../../_actions/add_live_cart_item";
 import { prepareLiveCart } from "../../../_actions/prepare_live_cart";
@@ -41,9 +42,11 @@ export function LiveCartDialog({ liveId, liveIsOpen }: LiveCartDialogProps) {
         render={
           <Button
             type="button"
+            className="shrink-0"
             disabled={!liveIsOpen}
             title={!liveIsOpen ? "A live não está aberta." : undefined}
           >
+            <ShoppingCart aria-hidden="true" />
             Adicionar ao Carrinho
           </Button>
         }

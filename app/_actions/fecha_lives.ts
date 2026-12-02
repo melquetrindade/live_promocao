@@ -34,5 +34,5 @@ export async function fechaLive(
     };
   }
 
-  redirect("/admin/lives");
+  redirect("/admin/lives?feedback=live-closed");
 }

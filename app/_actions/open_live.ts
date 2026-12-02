@@ -9,6 +9,7 @@ import { syncLiveStatuses } from "../_lib/sync-live-statuses";
 export type OpenLiveState = {
   error: string | null;
   success: boolean;
+  errorCode?: "PRODUCTS_REQUIRED";
 };
 
 export async function openLive(
@@ -61,6 +62,7 @@ export async function openLive(
     return {
       error: "Adicione pelo menos um produto antes de abrir a live.",
       success: false,
+      errorCode: "PRODUCTS_REQUIRED",
     };
   }
 

@@ -60,7 +60,7 @@ export async function createLiveProduto(
 
   const live = await db.live.findUnique({
     where: { id: liveId },
-    select: { id: true, status: true },
+    select: { id: true, status: true, empresaId: true },
   });
 
   if (!live) {
@@ -76,12 +76,19 @@ export async function createLiveProduto(
 
   const produto = await db.produto.findUnique({
     where: { id: produtoId },
-    select: { id: true, ativo: true, estoque: true },
+    select: { id: true, ativo: true, estoque: true, empresaId: true },
   });
 
   if (!produto || !produto.ativo) {
     return {
       error: "O produto não existe ou está inativo.",
+      success: false,
+    };
+  }
+
+  if (produto.empresaId !== live.empresaId) {
+    return {
+      error: "O produto selecionado não pertence à empresa desta live.",
       success: false,
     };
   }

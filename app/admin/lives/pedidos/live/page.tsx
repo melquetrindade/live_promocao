@@ -1,14 +1,11 @@
 import { notFound, redirect } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft, ShoppingBag } from "lucide-react";
 import { db } from "../../../../_lib/prisma";
 import { getAuthenticatedAdmin } from "../../../../_lib/auth";
 import { syncLiveStatuses } from "../../../../_lib/sync-live-statuses";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 type LiveOrdersPageProps = {
   searchParams: Promise<{ id?: string | string[] }>;
@@ -88,6 +85,14 @@ export default async function LiveOrdersPage({
             Pedidos da live
           </h1>
           <p className="mt-2 text-muted-foreground">{live.nome}</p>
+          <Button
+            className="mt-3"
+            variant="outline"
+            render={<Link href="/admin/lives" />}
+          >
+            <ArrowLeft data-icon="inline-start" aria-hidden="true" />
+            Voltar
+          </Button>
         </div>
 
         {live.pedidos.length === 0 ? (
@@ -95,66 +100,94 @@ export default async function LiveOrdersPage({
             Não há pedidos cadastrados para esta live.
           </p>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             {live.pedidos.map((pedido) => (
-              <Card key={pedido.id}>
-                <CardHeader>
-                  <div className="flex items-start justify-between gap-3">
-                    <CardTitle>{pedido.cliente.instagram}</CardTitle>
-                    <Badge
-                      variant={
-                        pedido.status === "PENDENTE" ? "outline" : "secondary"
-                      }
-                    >
-                      {pedido.status}
-                    </Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    Criado em{" "}
+              <Card key={pedido.id} className="gap-0 p-0">
+                <header className="flex items-center gap-2 overflow-x-auto rounded-t-xl bg-[#1f2329] px-4 py-3 text-white sm:gap-3 sm:px-6">
+                  <ShoppingBag
+                    className="size-5 shrink-0 text-rose-500"
+                    aria-hidden="true"
+                  />
+                  <h2 className="min-w-0 truncate text-xs font-bold tracking-tight sm:text-sm">
+                    {pedido.cliente.instagram}
+                  </h2>
+                  <span className="shrink-0 rounded-full bg-emerald-600 px-2.5 py-1 text-[9px] font-semibold">
+                    {pedido.status}
+                  </span>
+                  <p className="ml-auto shrink-0 whitespace-nowrap text-[9px] text-white/70 sm:text-[10px]">
+                    Criado{" "}
                     {pedido.dataCriacao.toLocaleString("pt-BR", {
                       dateStyle: "short",
                       timeStyle: "short",
                       timeZone: "America/Sao_Paulo",
                     })}
                   </p>
-                </CardHeader>
-                <CardContent className="space-y-4">
+                </header>
+
+                <CardContent className="p-0">
                   {pedido.itens.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">
+                    <p className="p-5 text-sm text-muted-foreground">
                       Este pedido não possui produtos.
                     </p>
                   ) : (
-                    pedido.itens.map((item) => {
-                      const unitPrice = Number(item.precoUnitario);
-                      const subtotal = unitPrice * item.quantidade;
+                    <div className="overflow-x-auto">
+                      <table className="w-full min-w-[760px] text-left">
+                        <thead>
+                          <tr className="border-b-2 border-border bg-background text-xs font-semibold sm:text-sm">
+                            <th scope="col" className="px-5 py-4 sm:px-7">
+                              Produto
+                            </th>
+                            <th scope="col" className="px-4 py-4">
+                              Cód. Barras
+                            </th>
+                            <th scope="col" className="px-4 py-4 text-center">
+                              Qtd
+                            </th>
+                            <th scope="col" className="px-4 py-4 text-right">
+                              Valor Un.
+                            </th>
+                            <th scope="col" className="px-5 py-4 text-right sm:px-7">
+                              Total
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {pedido.itens.map((item, index) => {
+                            const unitPrice = Number(item.precoUnitario);
+                            const subtotal = unitPrice * item.quantidade;
 
-                      return (
-                        <div
-                          key={item.id}
-                          className="space-y-1 border-b border-border pb-3 last:border-0 last:pb-0"
-                        >
-                          <p className="font-medium">
-                            {item.liveProduto.produto.nome}
-                          </p>
-                          <p className="text-sm text-muted-foreground">
-                            Código de barras:{" "}
-                            {item.liveProduto.produto.codigoBarras}
-                          </p>
-                          <p className="text-sm">
-                            Quantidade: {item.quantidade}
-                          </p>
-                          <p className="text-sm">
-                            Preço unitário: {formatCurrency(unitPrice)}
-                          </p>
-                          <p className="text-sm">
-                            Subtotal: {formatCurrency(subtotal)}
-                          </p>
-                        </div>
-                      );
-                    })
+                            return (
+                              <tr
+                                key={item.id}
+                                className={`border-b border-border last:border-0 ${
+                                  index % 2 === 0 ? "bg-muted/40" : "bg-background"
+                                }`}
+                              >
+                                <td className="max-w-sm px-5 py-4 text-xs sm:px-7 sm:text-sm">
+                                  {item.liveProduto.produto.nome}
+                                </td>
+                                <td className="px-4 py-4 text-xs text-muted-foreground sm:text-sm">
+                                  {item.liveProduto.produto.codigoBarras}
+                                </td>
+                                <td className="px-4 py-4 text-xs text-center sm:text-sm">
+                                  {item.quantidade}
+                                </td>
+                                <td className="px-4 py-4 text-xs text-right sm:text-sm">
+                                  {formatCurrency(unitPrice)}
+                                </td>
+                                <td className="px-5 py-4 text-xs text-right font-bold sm:px-7 sm:text-sm">
+                                  {formatCurrency(subtotal)}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
                   )}
-                  <p className="border-t border-border pt-3 text-right font-semibold">
-                    Total: {formatCurrency(Number(pedido.total))}
+
+                  <p className="border-t border-border px-5 py-4 text-right text-sm font-bold sm:px-7 sm:text-base">
+                    Total do pedido: {formatCurrency(Number(pedido.total))}
                   </p>
                 </CardContent>
               </Card>

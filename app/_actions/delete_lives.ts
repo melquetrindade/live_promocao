@@ -43,5 +43,5 @@ export async function deleteLive(
     throw error;
   }
 
-  redirect("/admin/lives");
+  redirect("/admin/lives?feedback=live-deleted");
 }

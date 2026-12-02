@@ -13,8 +13,20 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { LiveCardActions } from "./live-card-actions";
 import { LiveStatusRefresh } from "./live-status-refresh";
+import { db } from "../../_lib/prisma";
+import { LiveFilters } from "./live-filters";
+import { LiveActionFeedback } from "./live-action-feedback";
 
-export default function LivesPage() {
+type LivesPageProps = {
+  searchParams: Promise<{
+    empresaId?: string;
+    dataInicio?: string;
+    dataFim?: string;
+    feedback?: string;
+  }>;
+};
+
+export default function LivesPage(props: LivesPageProps) {
   return (
     <Suspense
       fallback={
@@ -25,21 +37,38 @@ export default function LivesPage() {
         </main>
       }
     >
-      <AuthenticatedLives />
+      <AuthenticatedLives {...props} />
     </Suspense>
   );
 }
 
-async function AuthenticatedLives() {
-  const lives = await getLives();
+async function AuthenticatedLives({ searchParams }: LivesPageProps) {
+  const filters = await searchParams;
+  const empresaId = filters.empresaId ?? "";
+  const dataInicio = filters.dataInicio ?? "";
+  const dataFim = filters.dataFim ?? "";
+  const feedback = filters.feedback ?? "";
+  const parsedEmpresaId = empresaId ? Number(empresaId) : undefined;
+  const lives = await getLives({
+    empresaId: parsedEmpresaId,
+    dataInicio,
+    dataFim,
+  });
 
   if (lives === null) {
     redirect("/admin");
   }
 
+  const empresas = await db.empresa.findMany({
+    select: { id: true, nome: true },
+    orderBy: { nome: "asc" },
+  });
+  const hasFilters = Boolean(empresaId || dataInicio || dataFim);
+
   return (
     <main className="min-h-screen bg-background px-6 py-10">
       <section className="mx-auto max-w-5xl">
+        <LiveActionFeedback feedback={feedback} />
         <LiveStatusRefresh
           transitions={lives.flatMap((live) =>
             live.dataFechamento ? [live.dataFechamento.toISOString()] : [],
@@ -47,29 +76,41 @@ async function AuthenticatedLives() {
         />
         <div className="flex items-center justify-between gap-4">
           <h1 className="text-3xl font-semibold tracking-tight">Lives</h1>
-          <Button render={<Link href="/admin/lives/formulario" />}>
-            Criar
-          </Button>
+          <div className="flex items-center gap-2">
+            <LiveFilters
+              key={`${empresaId}:${dataInicio}:${dataFim}`}
+              empresas={empresas}
+              empresaId={empresaId}
+              dataInicio={dataInicio}
+              dataFim={dataFim}
+            />
+            <Button render={<Link href="/admin/lives/formulario" />}>
+              Criar
+            </Button>
+          </div>
         </div>
 
         {lives.length === 0 ? (
           <p className="mt-6 text-muted-foreground">
-            Não existem lives criadas no sistema.
+            {hasFilters
+              ? "Nenhuma live corresponde aos filtros selecionados."
+              : "Não existem lives criadas no sistema."}
           </p>
         ) : (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             {lives.map((live) => (
-              <Card key={live.id}>
-                <CardHeader>
-                  <div className="flex items-start justify-between gap-3">
-                    <CardTitle>{live.nome}</CardTitle>
+              <Card key={live.id} className="gap-0 p-0">
+                <CardHeader className="flex items-center justify-between gap-3 bg-[#1f2329] px-4 py-4 text-white">
+                  <CardTitle className="min-w-0 text-white">
+                    {live.nome}
+                  </CardTitle>
                     <Badge
-                      variant={
-                        live.status === "ABERTA"
-                          ? "default"
-                          : live.status === "FECHADA"
-                            ? "secondary"
-                            : "outline"
+                      className={
+                        live.status === "AGENDADA"
+                          ? "shrink-0 border-transparent bg-yellow-400 text-yellow-950"
+                          : live.status === "ABERTA"
+                            ? "shrink-0 border-transparent bg-blue-600 text-white"
+                            : "shrink-0 border-transparent bg-gray-500 text-white"
                       }
                     >
                       {live.status === "ABERTA" && (
@@ -83,9 +124,8 @@ async function AuthenticatedLives() {
                       )}
                       {live.status}
                     </Badge>
-                  </div>
                 </CardHeader>
-                <CardContent className="space-y-2">
+                <CardContent className="space-y-2 py-4">
                   <p>
                     <span className="font-medium">Data de abertura:</span>{" "}
                     {live.dataAbertura.toLocaleString("pt-BR", {
@@ -114,7 +154,6 @@ async function AuthenticatedLives() {
                     liveId={live.id}
                     liveNome={live.nome}
                     status={live.status}
-                    canOpen={live.canOpen}
                   />
                 </CardFooter>
               </Card>

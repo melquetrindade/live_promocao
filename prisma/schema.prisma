@@ -73,18 +73,19 @@ model Credencial {
 }
 
 model Produto {
-  id            Int     @id @default(autoincrement())
-  nome          String
-  codigoBarras  String  @unique @map("codigo_barras")
-  estoque       Int     @default(0)
-  descricao     String?
-  preco         Decimal @db.Decimal(10, 2)
-  ativo         Boolean @default(true)
-  empresaId     Int?    @map("empresa_id")
+  id           Int     @id @default(autoincrement())
+  nome         String
+  codigoBarras String  @map("codigo_barras")
+  estoque      Int     @default(0)
+  descricao    String?
+  preco        Decimal @db.Decimal(10, 2)
+  ativo        Boolean @default(true)
+  empresaId    Int?    @map("empresa_id")
 
-  empresa      Empresa?       @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  empresa      Empresa?      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   liveProdutos LiveProduto[]
 
+  @@unique([codigoBarras, empresaId])
   @@map("produto")
 }
 

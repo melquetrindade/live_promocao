@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { db } from "../../../_lib/prisma";
 import { getAuthenticatedAdmin } from "../../../_lib/auth";
 import { syncLiveStatuses } from "../../../_lib/sync-live-statuses";
@@ -9,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { LiveCartDialog } from "./live-cart-dialog";
 import { RemoveCartItemButton } from "./remove-cart-item-button";
 
@@ -83,11 +86,23 @@ export default async function LivePedidosPage({
   return (
     <main className="min-h-screen bg-background px-6 py-10">
       <section className="mx-auto max-w-5xl space-y-6">
-        <div className="flex flex-col items-start gap-4">
-          <LiveCartDialog
-            liveId={live.id}
-            liveIsOpen={live.status === "ABERTA"}
-          />
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="px-2"
+              render={<Link href="/admin/lives" />}
+            >
+              <ArrowLeft data-icon="inline-start" aria-hidden="true" />
+              Voltar
+            </Button>
+            <LiveCartDialog
+              liveId={live.id}
+              liveIsOpen={live.status === "ABERTA"}
+            />
+          </div>
           <div>
             <h1 className="text-3xl font-semibold tracking-tight">
               Pedidos da Live

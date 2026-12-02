@@ -271,11 +271,12 @@ export type ProdutoOrderByWithRelationInput = {
 
 export type ProdutoWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  codigoBarras?: string
+  codigoBarras_empresaId?: Prisma.ProdutoCodigoBarrasEmpresaIdCompoundUniqueInput
   AND?: Prisma.ProdutoWhereInput | Prisma.ProdutoWhereInput[]
   OR?: Prisma.ProdutoWhereInput[]
   NOT?: Prisma.ProdutoWhereInput | Prisma.ProdutoWhereInput[]
   nome?: Prisma.StringFilter<"Produto"> | string
+  codigoBarras?: Prisma.StringFilter<"Produto"> | string
   estoque?: Prisma.IntFilter<"Produto"> | number
   descricao?: Prisma.StringNullableFilter<"Produto"> | string | null
   preco?: Prisma.DecimalFilter<"Produto"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -283,7 +284,7 @@ export type ProdutoWhereUniqueInput = Prisma.AtLeast<{
   empresaId?: Prisma.IntNullableFilter<"Produto"> | number | null
   empresa?: Prisma.XOR<Prisma.EmpresaNullableScalarRelationFilter, Prisma.EmpresaWhereInput> | null
   liveProdutos?: Prisma.LiveProdutoListRelationFilter
-}, "id" | "codigoBarras">
+}, "id" | "codigoBarras_empresaId">
 
 export type ProdutoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -400,6 +401,11 @@ export type ProdutoListRelationFilter = {
 
 export type ProdutoOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ProdutoCodigoBarrasEmpresaIdCompoundUniqueInput = {
+  codigoBarras: string
+  empresaId: number
 }
 
 export type ProdutoCountOrderByAggregateInput = {

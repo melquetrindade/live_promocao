@@ -12,8 +12,13 @@ import {
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ProdutoCardActions } from "./produto-card-actions";
+import { ProdutoEmpresaFilter } from "./produto-empresa-filter";
 
-export default function ProdutosPage() {
+type ProdutosPageProps = {
+  searchParams: Promise<{ empresaId?: string }>;
+};
+
+export default function ProdutosPage(props: ProdutosPageProps) {
   return (
     <Suspense
       fallback={
@@ -24,31 +29,45 @@ export default function ProdutosPage() {
         </main>
       }
     >
-      <AuthenticatedProdutos />
+      <AuthenticatedProdutos {...props} />
     </Suspense>
   );
 }
 
-async function AuthenticatedProdutos() {
-  const produtos = await getProdutos();
+async function AuthenticatedProdutos({ searchParams }: ProdutosPageProps) {
+  const { empresaId: empresaIdValue } = await searchParams;
+  const parsedEmpresaId = empresaIdValue ? Number(empresaIdValue) : undefined;
+  const result = await getProdutos(parsedEmpresaId);
 
-  if (produtos === null) {
+  if (result === null) {
     redirect("/admin");
   }
+  const { empresas, empresaSelecionadaId, produtos } = result;
+  const empresaSelecionada = empresas.find(
+    (empresa) => empresa.id === empresaSelecionadaId,
+  );
 
   return (
     <main className="min-h-screen bg-background px-6 py-10">
       <section className="mx-auto max-w-5xl">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <h1 className="text-3xl font-semibold tracking-tight">Produtos</h1>
-          <Button render={<Link href="/admin/produto/formulario" />}>
-            Cadastrar
-          </Button>
+          <div className="flex w-full items-center gap-2 sm:w-auto">
+            <ProdutoEmpresaFilter
+              empresas={empresas}
+              empresaSelecionadaId={empresaSelecionadaId}
+            />
+            <Button render={<Link href="/admin/produto/formulario" />}>
+              Cadastrar
+            </Button>
+          </div>
         </div>
 
         {produtos.length === 0 ? (
           <p className="mt-6 text-muted-foreground">
-            Não existem produtos cadastrados no sistema.
+            {empresaSelecionada
+              ? `Não existem produtos cadastrados para ${empresaSelecionada.nome}.`
+              : "Cadastre uma empresa antes de cadastrar produtos."}
           </p>
         ) : (
           <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -66,6 +85,10 @@ async function AuthenticatedProdutos() {
                   <p>
                     <span className="font-medium">Código de barras:</span>{" "}
                     {produto.codigoBarras}
+                  </p>
+                  <p>
+                    <span className="font-medium">Empresa:</span>{" "}
+                    {produto.empresa?.nome ?? "Sem empresa associada"}
                   </p>
                   <p>
                     <span className="font-medium">Estoque:</span>{" "}

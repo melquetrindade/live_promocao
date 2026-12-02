@@ -6,6 +6,7 @@ import {
   type CreateLiveState,
 } from "../../../_actions/create_lives";
 import { Alert } from "../../../components/ui/alert";
+import { CurrencyInput } from "../../../components/ui/currency-input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
@@ -120,12 +121,10 @@ export function LiveForm({
             <label htmlFor="metaArrecadacao" className="text-sm font-medium">
               Meta de arrecadação (opcional)
             </label>
-            <input
+            <CurrencyInput
               id="metaArrecadacao"
               name="metaArrecadacao"
-              type="number"
-              min="0"
-              step="0.01"
+              maxIntegerDigits={10}
               defaultValue={initialValues?.metaArrecadacao ?? ""}
               disabled={pending || empresas.length === 0}
               className={inputClassName}

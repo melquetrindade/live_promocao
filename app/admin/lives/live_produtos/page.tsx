@@ -97,8 +97,8 @@ async function AuthenticatedLiveProdutos({
         ) : (
           <div className="mt-6 overflow-x-auto rounded-lg border border-border">
             <table className="w-full min-w-[700px] text-left text-sm">
-              <thead className="bg-muted/50">
-                <tr className="border-b border-border">
+              <thead className="bg-blue-600 text-white">
+                <tr className="border-b border-blue-700">
                   <th scope="col" className="px-4 py-3 font-medium">
                     Nome
                   </th>
@@ -120,17 +120,19 @@ async function AuthenticatedLiveProdutos({
                 </tr>
               </thead>
               <tbody>
-                {live.liveProdutos.map((item) => (
+                {live.liveProdutos.map((item, index) => (
                   <tr
                     key={item.id}
-                    className="border-b border-border last:border-0"
+                    className={`border-b border-border text-gray-900 ${
+                      index % 2 === 0 ? "bg-white" : "bg-gray-100"
+                    } last:border-0`}
                   >
                     <td className="px-4 py-3">{item.produto.nome}</td>
                     <td className="px-4 py-3">{item.produto.codigoBarras}</td>
                     <td className="px-4 py-3">
                       {formatCurrency(item.produto.preco)}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 font-medium text-green-700">
                       {formatCurrency(item.precoLive)}
                     </td>
                     <td className="px-4 py-3">{item.produto.estoque}</td>

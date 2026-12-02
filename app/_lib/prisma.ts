@@ -8,8 +8,20 @@ if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL is required to initialize PrismaClient")
 }
 
+const connectionUrl = new URL(process.env.DATABASE_URL)
+const sslMode = connectionUrl.searchParams.get("sslmode")?.toLowerCase()
+const useLibpqCompatibility =
+  connectionUrl.searchParams.get("uselibpqcompat")?.toLowerCase() === "true"
+
+if (
+  !useLibpqCompatibility &&
+  (sslMode === "prefer" || sslMode === "require" || sslMode === "verify-ca")
+) {
+  connectionUrl.searchParams.set("sslmode", "verify-full")
+}
+
 const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: connectionUrl.toString(),
 })
 
 declare global {

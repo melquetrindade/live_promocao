@@ -9,6 +9,7 @@ import type { DeleteLiveProdutoState } from "../../../_actions/delete_liveProdut
 import { editLiveProduto } from "../../../_actions/edit_liveProdutos";
 import type { EditLiveProdutoState } from "../../../_actions/edit_liveProdutos";
 import { Alert } from "../../../components/ui/alert";
+import { CurrencyInput } from "../../../components/ui/currency-input";
 import { Button } from "@/components/ui/button";
 
 type LiveProdutoActionsProps = {
@@ -140,12 +141,9 @@ function EditLiveProdutoDialog({
             >
               Preço promocional
             </label>
-            <input
+            <CurrencyInput
               id={`edit-preco-live-${liveProdutoId}`}
               name="precoLive"
-              type="number"
-              min="0"
-              step="0.01"
               required
               defaultValue={precoLive}
               disabled={pending}
