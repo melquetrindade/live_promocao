@@ -3,7 +3,13 @@
 import { getAuthenticatedAdmin } from "../_lib/auth";
 import { db } from "../_lib/prisma";
 
-export async function getProdutos(empresaId?: number) {
+export type ProdutoStatusFilter = "ativos" | "inativos" | "todos";
+
+export async function getProdutos(
+  empresaId?: number,
+  statusFilter: ProdutoStatusFilter = "ativos",
+  searchQuery = "",
+) {
   const authenticatedAdmin = await getAuthenticatedAdmin();
 
   if (!authenticatedAdmin) {
@@ -21,10 +27,24 @@ export async function getProdutos(empresaId?: number) {
   });
   const empresaSelecionada =
     empresas.find((empresa) => empresa.id === empresaId) ?? empresas[0] ?? null;
+  const search = searchQuery.trim();
 
   const produtos = empresaSelecionada
     ? await db.produto.findMany({
-        where: { empresaId: empresaSelecionada.id },
+        where: {
+          empresaId: empresaSelecionada.id,
+          ...(statusFilter === "todos"
+            ? {}
+            : { ativo: statusFilter === "ativos" }),
+          ...(search
+            ? {
+                OR: [
+                  { nome: { contains: search, mode: "insensitive" } },
+                  { codigoBarras: { contains: search } },
+                ],
+              }
+            : {}),
+        },
         select: {
           id: true,
           nome: true,

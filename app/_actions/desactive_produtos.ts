@@ -18,10 +18,21 @@ export async function desactiveProduto(
 
   const produtoId = Number(formData.get("produtoId"));
   const ativoValue = formData.get("ativo");
+  const empresaId = Number(formData.get("empresaId"));
+  const statusValue = formData.get("status");
+  const searchValue = formData.get("q");
+  const isValidStatus =
+    statusValue === "ativos" ||
+    statusValue === "inativos" ||
+    statusValue === "todos";
 
   if (
     !Number.isSafeInteger(produtoId) ||
     produtoId <= 0 ||
+    !Number.isSafeInteger(empresaId) ||
+    empresaId <= 0 ||
+    !isValidStatus ||
+    typeof searchValue !== "string" ||
     (ativoValue !== "true" && ativoValue !== "false")
   ) {
     return { error: "Produto ou estado inválido." };
@@ -43,5 +54,13 @@ export async function desactiveProduto(
     throw error;
   }
 
-  redirect("/admin/produtos");
+  const feedback =
+    ativoValue === "true" ? "produto-activated" : "produto-deactivated";
+  const params = new URLSearchParams({
+    empresaId: String(empresaId),
+    status: statusValue,
+    feedback,
+  });
+  if (searchValue.trim()) params.set("q", searchValue.trim());
+  redirect(`/admin/produtos?${params.toString()}`);
 }

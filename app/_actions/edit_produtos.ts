@@ -6,6 +6,9 @@ import { Prisma } from "../generated/prisma/client";
 import type { ProdutoFormState } from "../admin/produto/formulario/produto-form";
 import { db } from "../_lib/prisma";
 import { getAuthenticatedAdmin } from "../_lib/auth";
+import { syncLiveStatuses } from "../_lib/sync-live-statuses";
+
+type ProdutoUpdateResult = "updated" | "not-found" | "stock-locked";
 
 export async function editProduto(
   _previousState: ProdutoFormState,
@@ -16,6 +19,8 @@ export async function editProduto(
   if (!authenticatedAdmin) {
     redirect("/admin");
   }
+
+  await syncLiveStatuses();
 
   const produtoId = Number(formData.get("produtoId"));
   const nomeValue = formData.get("nome");
@@ -72,7 +77,7 @@ export async function editProduto(
   const [produto, empresa] = await Promise.all([
     db.produto.findUnique({
       where: { id: produtoId },
-      select: { id: true },
+      select: { id: true, estoque: true, empresaId: true },
     }),
     db.empresa.findUnique({
       where: { id: empresaId },
@@ -89,19 +94,98 @@ export async function editProduto(
   }
 
   try {
-    await db.produto.update({
-      where: { id: produtoId },
-      data: {
-        nome,
-        codigoBarras,
-        estoque,
-        empresa: {
-          connect: { id: empresaId },
-        },
-        preco: new Prisma.Decimal(precoText),
-        descricao,
+    const result = await db.$transaction<ProdutoUpdateResult>(
+      async (transaction) => {
+        await transaction.$queryRaw<Array<{ id: number }>>`
+          SELECT "id" FROM "produto" WHERE "id" = ${produtoId} FOR UPDATE
+        `;
+
+        const currentProduct = await transaction.produto.findUnique({
+          where: { id: produtoId },
+          select: { id: true, estoque: true, empresaId: true },
+        });
+
+        if (!currentProduct) {
+          return "not-found";
+        }
+
+        const companyIds = [
+          ...new Set(
+            [currentProduct.empresaId, empresaId].filter(
+              (id): id is number => id !== null,
+            ),
+          ),
+        ].sort((a, b) => a - b);
+
+        for (const companyId of companyIds) {
+          await transaction.$queryRaw<Array<{ id: number }>>`
+            SELECT "id" FROM "empresa" WHERE "id" = ${companyId} FOR UPDATE
+          `;
+        }
+
+        const stockChanged = currentProduct.estoque !== estoque;
+        const companyChanged = currentProduct.empresaId !== empresaId;
+        if (
+          (stockChanged || companyChanged) &&
+          currentProduct.empresaId !== null
+        ) {
+          const openLive = await transaction.live.findFirst({
+            where: {
+              empresaId: currentProduct.empresaId,
+              status: "ABERTA",
+              liveProdutos: { some: { produtoId } },
+            },
+            select: { id: true },
+          });
+
+          if (openLive) {
+            return "stock-locked";
+          }
+        }
+
+        await transaction.produto.update({
+          where: { id: produtoId },
+          data: {
+            nome,
+            codigoBarras,
+            estoque,
+            empresa: {
+              connect: { id: empresaId },
+            },
+            preco: new Prisma.Decimal(precoText),
+            descricao,
+          },
+        });
+
+        if (stockChanged) {
+          await transaction.liveProduto.updateMany({
+            where: {
+              produtoId,
+              live: {
+                is: {
+                  empresaId,
+                  status: "AGENDADA",
+                },
+              },
+            },
+            data: { quantidadeDisponivel: estoque },
+          });
+        }
+
+        return "updated";
       },
-    });
+    );
+
+    if (result === "not-found") {
+      return { error: "O produto não foi encontrado." };
+    }
+
+    if (result === "stock-locked") {
+      return {
+        error:
+          "Não é possível alterar o estoque ou a empresa enquanto o produto estiver em uma live aberta da mesma empresa.",
+      };
+    }
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -122,6 +206,22 @@ export async function editProduto(
     throw error;
   }
 
+  revalidatePath("/admin/produtos");
+  revalidatePath(`/admin/produtos/formulario/${produtoId}`);
   revalidatePath("/admin/lives/live_produtos");
-  redirect("/admin/produtos");
+  const statusValue = formData.get("status");
+  const searchValue = formData.get("q");
+  const status =
+    statusValue === "inativos" || statusValue === "todos"
+      ? statusValue
+      : "ativos";
+  const params = new URLSearchParams({
+    empresaId: String(empresaId),
+    status,
+    feedback: "produto-updated",
+  });
+  if (typeof searchValue === "string" && searchValue.trim()) {
+    params.set("q", searchValue.trim());
+  }
+  redirect(`/admin/produtos?${params.toString()}`);
 }

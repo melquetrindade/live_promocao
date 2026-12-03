@@ -100,6 +100,7 @@ model Cliente {
   @@map("cliente")
 }
 
+// A migration enforces at most one ABERTA live per company with a partial unique index.
 model Live {
   id              Int        @id @default(autoincrement())
   nome            String     @unique

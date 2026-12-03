@@ -1,15 +1,13 @@
 import { redirect } from "next/navigation";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ShoppingBag } from "lucide-react";
 import { db } from "../../../_lib/prisma";
 import { getAuthenticatedAdmin } from "../../../_lib/auth";
 import { syncLiveStatuses } from "../../../_lib/sync-live-statuses";
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { LiveCartDialog } from "./live-cart-dialog";
@@ -120,51 +118,96 @@ export default async function LivePedidosPage({
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
             {live.pedidos.map((pedido) => (
-              <Card key={pedido.id}>
-                <CardHeader>
-                  <CardTitle>{pedido.cliente.instagram}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {pedido.itens.map((item) => {
-                    const unitPrice = Number(item.precoUnitario);
-                    const itemTotal = unitPrice * item.quantidade;
+              <Card key={pedido.id} className="gap-0 p-0">
+                <header className="flex items-center gap-2 overflow-x-auto rounded-t-xl bg-[#1f2329] px-4 py-3 text-white sm:gap-3 sm:px-6">
+                  <ShoppingBag
+                    className="size-5 shrink-0 text-rose-500"
+                    aria-hidden="true"
+                  />
+                  <h2 className="min-w-0 truncate text-xs font-bold tracking-tight sm:text-sm">
+                    {pedido.cliente.instagram}
+                  </h2>
+                </header>
 
-                    return (
-                      <div
-                        key={item.id}
-                        className="space-y-2 border-b border-border pb-4 last:border-0 last:pb-0"
-                      >
-                        <div className="space-y-1">
-                          <p className="font-medium">
-                            {item.liveProduto.produto.nome}
-                          </p>
-                          <p className="text-sm text-muted-foreground">
-                            Código de barras:{" "}
-                            {item.liveProduto.produto.codigoBarras}
-                          </p>
-                          <p className="text-sm">
-                            Quantidade: {item.quantidade}
-                          </p>
-                          <p className="text-sm">
-                            Preço promocional (unitário):{" "}
-                            {formatCurrency(unitPrice)}
-                          </p>
-                          <p className="text-sm">
-                            Preço promocional (total):{" "}
-                            {formatCurrency(itemTotal)}
-                          </p>
-                        </div>
-                        {live.status === "ABERTA" && (
-                          <RemoveCartItemButton
-                            liveId={live.id}
-                            pedidoId={pedido.id}
-                            itemPedidoId={item.id}
-                          />
-                        )}
-                      </div>
-                    );
-                  })}
-                  <p className="border-t border-border pt-3 text-right font-semibold">
+                <CardContent className="p-0">
+                  <div className="overflow-x-auto">
+                    <table
+                      className={`w-full text-left ${
+                        live.status === "ABERTA"
+                          ? "min-w-[800px]"
+                          : "min-w-[680px]"
+                      }`}
+                    >
+                      <thead>
+                        <tr className="border-b-2 border-border bg-background text-xs font-semibold sm:text-sm">
+                          <th scope="col" className="px-5 py-4 sm:px-7">
+                            Produto
+                          </th>
+                          <th scope="col" className="px-4 py-4">
+                            Cód. Barras
+                          </th>
+                          <th scope="col" className="px-4 py-4 text-center">
+                            Qtd
+                          </th>
+                          <th scope="col" className="px-4 py-4 text-right">
+                            Valor Un.
+                          </th>
+                          <th scope="col" className="px-5 py-4 text-right sm:px-7">
+                            Total
+                          </th>
+                          {live.status === "ABERTA" && (
+                            <th scope="col" className="px-4 py-4 text-right">
+                              Ação
+                            </th>
+                          )}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {pedido.itens.map((item, index) => {
+                          const unitPrice = Number(item.precoUnitario);
+                          const itemTotal = unitPrice * item.quantidade;
+
+                          return (
+                            <tr
+                              key={item.id}
+                              className={`border-b border-border last:border-0 ${
+                                index % 2 === 0
+                                  ? "bg-muted/40"
+                                  : "bg-background"
+                              }`}
+                            >
+                              <td className="max-w-sm px-5 py-4 text-xs sm:px-7 sm:text-sm">
+                                {item.liveProduto.produto.nome}
+                              </td>
+                              <td className="px-4 py-4 text-xs text-muted-foreground sm:text-sm">
+                                {item.liveProduto.produto.codigoBarras}
+                              </td>
+                              <td className="px-4 py-4 text-center text-xs sm:text-sm">
+                                {item.quantidade}
+                              </td>
+                              <td className="px-4 py-4 text-right text-xs sm:text-sm">
+                                {formatCurrency(unitPrice)}
+                              </td>
+                              <td className="px-5 py-4 text-right text-xs font-bold sm:px-7 sm:text-sm">
+                                {formatCurrency(itemTotal)}
+                              </td>
+                              {live.status === "ABERTA" && (
+                                <td className="px-4 py-3 text-right">
+                                  <RemoveCartItemButton
+                                    liveId={live.id}
+                                    pedidoId={pedido.id}
+                                    itemPedidoId={item.id}
+                                  />
+                                </td>
+                              )}
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <p className="border-t border-border px-5 py-4 text-right text-sm font-bold sm:px-7 sm:text-base">
                     Total do carrinho: {formatCurrency(Number(pedido.total))}
                   </p>
                 </CardContent>

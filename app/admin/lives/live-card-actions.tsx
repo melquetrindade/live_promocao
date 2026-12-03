@@ -19,7 +19,7 @@ import { fechaLive } from "../../_actions/fecha_lives";
 import { openLive } from "../../_actions/open_live";
 import type { OpenLiveState } from "../../_actions/open_live";
 import { Alert } from "../../components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 type LiveCardActionsProps = {
   liveId: number;
@@ -83,18 +83,18 @@ export function LiveCardActions({
     <>
       {canManage && (
         <div className="col-span-full grid w-full grid-cols-3 gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="w-full"
-            render={
-              <Link href={`/admin/lives/formulario/upgrade?id=${liveId}`} />
-            }
+          <Link
+            href={`/admin/lives/formulario/${liveId}`}
+            prefetch={false}
+            className={buttonVariants({
+              variant: "outline",
+              size: "sm",
+              className: "w-full",
+            })}
           >
             <Pencil aria-hidden="true" />
             Editar
-          </Button>
+          </Link>
 
           <AlertDialog.Root open={deleteOpen} onOpenChange={setDeleteOpen}>
             <AlertDialog.Trigger

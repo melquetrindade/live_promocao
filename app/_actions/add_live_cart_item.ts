@@ -220,6 +220,7 @@ export async function addLiveCartItem(
 
   revalidatePath("/admin/lives/live_pedidos");
   revalidatePath("/admin/produtos");
+  revalidatePath("/admin/produtos/formulario/[id]", "page");
   revalidatePath("/admin/lives/live_produtos");
 
   return { error: null, success: true };

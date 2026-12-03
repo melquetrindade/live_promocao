@@ -3,15 +3,20 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { AlertDialog } from "@base-ui/react/alert-dialog";
+import { Pencil, Power, Trash2 } from "lucide-react";
+import type { ProdutoStatusFilter } from "../../_actions/get_produtos";
 import { deleteProduto } from "../../_actions/delete_produtos";
 import { desactiveProduto } from "../../_actions/desactive_produtos";
 import { Alert } from "../../components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 type ProdutoCardActionsProps = {
   produtoId: number;
   produtoNome: string;
   ativo: boolean;
+  empresaId: number;
+  statusFilter: ProdutoStatusFilter;
+  searchQuery: string;
 };
 
 const initialState = { error: null };
@@ -20,29 +25,44 @@ export function ProdutoCardActions({
   produtoId,
   produtoNome,
   ativo,
+  empresaId,
+  statusFilter,
+  searchQuery,
 }: ProdutoCardActionsProps) {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [statusOpen, setStatusOpen] = useState(false);
+  const editParams = new URLSearchParams({
+    empresaId: String(empresaId),
+    status: statusFilter,
+  });
+  if (searchQuery) editParams.set("q", searchQuery);
+  const editHref = `/admin/produtos/formulario/${produtoId}?${editParams.toString()}`;
 
   return (
     <>
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        render={
-          <Link
-            href={`/admin/produtos/formulario/upgrade?id=${produtoId}`}
-          />
-        }
+      <Link
+        href={editHref}
+        prefetch={false}
+        className={buttonVariants({
+          variant: "outline",
+          size: "sm",
+          className: "w-full",
+        })}
       >
+        <Pencil aria-hidden="true" />
         Editar
-      </Button>
+      </Link>
 
       <AlertDialog.Root open={deleteOpen} onOpenChange={setDeleteOpen}>
         <AlertDialog.Trigger
           render={
-            <Button type="button" variant="destructive" size="sm">
+            <Button
+              type="button"
+              variant="destructive"
+              size="sm"
+              className="w-full"
+            >
+              <Trash2 aria-hidden="true" />
               Excluir
             </Button>
           }
@@ -51,6 +71,9 @@ export function ProdutoCardActions({
           <DeleteProdutoDialog
             produtoId={produtoId}
             produtoNome={produtoNome}
+            empresaId={empresaId}
+            statusFilter={statusFilter}
+            searchQuery={searchQuery}
           />
         )}
       </AlertDialog.Root>
@@ -58,7 +81,13 @@ export function ProdutoCardActions({
       <AlertDialog.Root open={statusOpen} onOpenChange={setStatusOpen}>
         <AlertDialog.Trigger
           render={
-            <Button type="button" variant="secondary" size="sm">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              className="w-full"
+            >
+              <Power aria-hidden="true" />
               {ativo ? "Desativar" : "Ativar"}
             </Button>
           }
@@ -68,6 +97,9 @@ export function ProdutoCardActions({
             produtoId={produtoId}
             produtoNome={produtoNome}
             ativo={ativo}
+            empresaId={empresaId}
+            statusFilter={statusFilter}
+            searchQuery={searchQuery}
           />
         )}
       </AlertDialog.Root>
@@ -78,9 +110,15 @@ export function ProdutoCardActions({
 function DeleteProdutoDialog({
   produtoId,
   produtoNome,
+  empresaId,
+  statusFilter,
+  searchQuery,
 }: {
   produtoId: number;
   produtoNome: string;
+  empresaId: number;
+  statusFilter: ProdutoStatusFilter;
+  searchQuery: string;
 }) {
   const [state, formAction, pending] = useActionState(
     deleteProduto,
@@ -102,6 +140,9 @@ function DeleteProdutoDialog({
 
         <form action={formAction} className="space-y-4">
           <input type="hidden" name="produtoId" value={produtoId} />
+          <input type="hidden" name="empresaId" value={empresaId} />
+          <input type="hidden" name="status" value={statusFilter} />
+          <input type="hidden" name="q" value={searchQuery} />
           {state.error && <Alert variant="destructive">{state.error}</Alert>}
           <div className="flex justify-end gap-2">
             <AlertDialog.Close
@@ -125,10 +166,16 @@ function AlterarStatusProdutoDialog({
   produtoId,
   produtoNome,
   ativo,
+  empresaId,
+  statusFilter,
+  searchQuery,
 }: {
   produtoId: number;
   produtoNome: string;
   ativo: boolean;
+  empresaId: number;
+  statusFilter: ProdutoStatusFilter;
+  searchQuery: string;
 }) {
   const [state, formAction, pending] = useActionState(
     desactiveProduto,
@@ -153,6 +200,9 @@ function AlterarStatusProdutoDialog({
 
         <form action={formAction} className="space-y-4">
           <input type="hidden" name="produtoId" value={produtoId} />
+          <input type="hidden" name="empresaId" value={empresaId} />
+          <input type="hidden" name="status" value={statusFilter} />
+          <input type="hidden" name="q" value={searchQuery} />
           <input
             type="hidden"
             name="ativo"

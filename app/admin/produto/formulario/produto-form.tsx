@@ -1,10 +1,12 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import Link from "next/link";
 import { Alert } from "@/app/components/ui/alert";
 import { CurrencyInput } from "@/app/components/ui/currency-input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import type { ProdutoStatusFilter } from "../../../_actions/get_produtos";
 
 type ProdutoFormProps = {
   empresas: Array<{ id: number; nome: string }>;
@@ -15,6 +17,10 @@ type ProdutoFormProps = {
   initialValues?: Partial<ProdutoFormValues>;
   productId?: number;
   submitLabel?: string;
+  statusFilter?: ProdutoStatusFilter;
+  searchQuery?: string;
+  cancelHref?: string;
+  stockLocked?: boolean;
 };
 
 export type ProdutoFormState = {
@@ -40,8 +46,15 @@ export function ProdutoForm({
   initialValues,
   productId,
   submitLabel = "Cadastrar",
+  statusFilter = "ativos",
+  searchQuery = "",
+  cancelHref = "/admin/produtos",
+  stockLocked = false,
 }: ProdutoFormProps) {
   const [state, formAction, pending] = useActionState(action, initialState);
+  const [nome, setNome] = useState(
+    (initialValues?.nome ?? "").toLocaleUpperCase("pt-BR"),
+  );
   const [dismissedErrorState, setDismissedErrorState] =
     useState<ProdutoFormState | null>(null);
 
@@ -62,7 +75,11 @@ export function ProdutoForm({
       <Card>
         <CardContent className="space-y-5">
           {productId !== undefined && (
-            <input type="hidden" name="produtoId" value={productId} />
+            <>
+              <input type="hidden" name="produtoId" value={productId} />
+              <input type="hidden" name="status" value={statusFilter} />
+              <input type="hidden" name="q" value={searchQuery} />
+            </>
           )}
 
           {empresas.length === 0 && (
@@ -81,7 +98,10 @@ export function ProdutoForm({
               name="nome"
               type="text"
               required
-              defaultValue={initialValues?.nome ?? ""}
+              value={nome}
+              onChange={(event) =>
+                setNome(event.currentTarget.value.toLocaleUpperCase("pt-BR"))
+              }
               disabled={pending || empresas.length === 0}
               className={inputClassName}
             />
@@ -121,20 +141,34 @@ export function ProdutoForm({
               step="1"
               required
               defaultValue={initialValues?.estoque ?? ""}
+              readOnly={stockLocked}
               disabled={pending || empresas.length === 0}
-              className={inputClassName}
+              className={`${inputClassName} read-only:cursor-not-allowed read-only:bg-muted`}
             />
+            {stockLocked && (
+              <p className="text-sm text-muted-foreground">
+                O estoque e a empresa não podem ser alterados enquanto houver
+                uma live aberta desta empresa com este produto.
+              </p>
+            )}
           </div>
 
           <div className="space-y-2">
             <label htmlFor="empresaId" className="text-sm font-medium">
               Empresa
             </label>
+            {stockLocked && (
+              <input
+                type="hidden"
+                name="empresaId"
+                value={initialValues?.empresaId ?? ""}
+              />
+            )}
             <select
               id="empresaId"
               name="empresaId"
               required
-              disabled={pending || empresas.length === 0}
+              disabled={pending || empresas.length === 0 || stockLocked}
               defaultValue={initialValues?.empresaId ?? ""}
               className={inputClassName}
             >
@@ -181,7 +215,15 @@ export function ProdutoForm({
             <Alert variant="destructive">{state.error}</Alert>
           )}
         </CardContent>
-        <CardFooter className="justify-end">
+        <CardFooter className="justify-between">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={pending}
+            render={<Link href={cancelHref} />}
+          >
+            Cancelar
+          </Button>
           <Button
             type="submit"
             disabled={pending || empresas.length === 0}

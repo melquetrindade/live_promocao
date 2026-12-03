@@ -17,8 +17,22 @@ export async function deleteProduto(
   }
 
   const produtoId = Number(formData.get("produtoId"));
+  const empresaId = Number(formData.get("empresaId"));
+  const statusValue = formData.get("status");
+  const searchValue = formData.get("q");
+  const isValidStatus =
+    statusValue === "ativos" ||
+    statusValue === "inativos" ||
+    statusValue === "todos";
 
-  if (!Number.isSafeInteger(produtoId) || produtoId <= 0) {
+  if (
+    !Number.isSafeInteger(produtoId) ||
+    produtoId <= 0 ||
+    !Number.isSafeInteger(empresaId) ||
+    empresaId <= 0 ||
+    !isValidStatus ||
+    typeof searchValue !== "string"
+  ) {
     return { error: "Produto inválido." };
   }
 
@@ -46,5 +60,11 @@ export async function deleteProduto(
     throw error;
   }
 
-  redirect("/admin/produtos");
+  const params = new URLSearchParams({
+    empresaId: String(empresaId),
+    status: statusValue,
+    feedback: "produto-deleted",
+  });
+  if (searchValue.trim()) params.set("q", searchValue.trim());
+  redirect(`/admin/produtos?${params.toString()}`);
 }

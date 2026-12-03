@@ -6,6 +6,7 @@ import { createEmpresa } from "../../_actions/create_empresas";
 import { deleteEmpresa } from "../../_actions/delete_empresas";
 import { editEmpresa } from "../../_actions/edit_empresas";
 import { Alert } from "../../components/ui/alert";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type EmpresaActionState = {
@@ -35,7 +36,8 @@ export function CriarEmpresaModal() {
       <AlertDialog.Trigger
         render={
           <Button type="button">
-            Criar
+            <Plus data-icon="inline-start" aria-hidden="true" />
+            Criar Empresa
           </Button>
         }
       />
@@ -68,7 +70,12 @@ export function EmpresaCardActions({
       <AlertDialog.Root open={editOpen} onOpenChange={setEditOpen}>
         <AlertDialog.Trigger
           render={
-            <Button type="button" variant="outline" size="sm">
+            <Button
+              type="button"
+              size="sm"
+              className="bg-yellow-500/10 text-yellow-700 hover:bg-yellow-500/20 dark:text-yellow-400"
+            >
+              <Pencil data-icon="inline-start" aria-hidden="true" />
               Editar
             </Button>
           }
@@ -90,6 +97,7 @@ export function EmpresaCardActions({
         <AlertDialog.Trigger
           render={
             <Button type="button" variant="destructive" size="sm">
+              <Trash2 data-icon="inline-start" aria-hidden="true" />
               Excluir
             </Button>
           }

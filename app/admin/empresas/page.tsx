@@ -46,13 +46,13 @@ async function AuthenticatedEmpresas() {
             Não existem empresas cadastradas no sistema.
           </p>
         ) : (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {empresas.map((empresa) => (
-              <Card key={empresa.id}>
-                <CardHeader>
-                  <CardTitle>{empresa.nome}</CardTitle>
+              <Card key={empresa.id} className="gap-0 p-0">
+                <CardHeader className="bg-black py-4 text-white">
+                  <CardTitle className="text-white">{empresa.nome}</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="py-4">
                   <p>
                     <span className="font-medium">CNPJ:</span> {empresa.cnpj}
                   </p>
