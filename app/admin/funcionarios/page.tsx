@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getFuncionarios } from "../../_actions/get_funcionarios";
+import { Plus } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -43,6 +45,7 @@ async function AuthenticatedFuncionarios() {
             Funcionários
           </h1>
           <Button render={<Link href="/admin/funcionarios/formulario" />}>
+            <Plus data-icon="inline-start" aria-hidden="true" />
             Cadastrar
           </Button>
         </div>
@@ -52,13 +55,24 @@ async function AuthenticatedFuncionarios() {
             Não existem funcionários cadastrados no sistema.
           </p>
         ) : (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             {funcionarios.map((funcionario) => (
-              <Card key={funcionario.id}>
-                <CardHeader>
-                  <CardTitle>{funcionario.nome}</CardTitle>
+              <Card key={funcionario.id} className="gap-0 p-0">
+                <CardHeader className="flex items-center justify-between gap-3 bg-[#1f2329] px-4 py-4 text-white">
+                  <CardTitle className="min-w-0 text-white">
+                    {funcionario.nome}
+                  </CardTitle>
+                  <Badge
+                    className={
+                      funcionario.status === "ATIVO"
+                        ? "shrink-0 border-transparent bg-blue-600 text-white"
+                        : "shrink-0 border-transparent bg-gray-500 text-white"
+                    }
+                  >
+                    {funcionario.status === "ATIVO" ? "Ativo" : "Inativo"}
+                  </Badge>
                 </CardHeader>
-                <CardContent className="space-y-2">
+                <CardContent className="space-y-2 py-4">
                   <p>
                     <span className="font-medium">Cargo:</span>{" "}
                     {funcionario.cargo}

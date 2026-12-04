@@ -7,7 +7,7 @@ export async function syncLiveStatuses(): Promise<void> {
 
   await db.live.updateMany({
     where: {
-      status: { not: "FECHADA" },
+      status: "AGENDADA",
       dataFechamento: { lt: now },
     },
     data: { status: "FECHADA" },

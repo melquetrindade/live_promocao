@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { AlertDialog } from "@base-ui/react/alert-dialog";
+import { Pencil, Power, Trash2 } from "lucide-react";
 import { deleteFuncionario } from "../../_actions/delete_funcionarios";
 import { desactiveFuncionario } from "../../_actions/desactive_funcionarios";
 import { Alert } from "../../components/ui/alert";
@@ -30,19 +31,27 @@ export function FuncionarioCardActions({
         type="button"
         variant="outline"
         size="sm"
+        className="w-full"
         render={
           <Link
             href={`/admin/funcionarios/formulario/upgrade?id=${funcionarioId}`}
           />
         }
       >
+        <Pencil aria-hidden="true" />
         Editar
       </Button>
 
       <AlertDialog.Root open={deleteOpen} onOpenChange={setDeleteOpen}>
         <AlertDialog.Trigger
           render={
-            <Button type="button" variant="destructive" size="sm">
+            <Button
+              type="button"
+              variant="destructive"
+              size="sm"
+              className="w-full"
+            >
+              <Trash2 aria-hidden="true" />
               Excluir
             </Button>
           }
@@ -58,7 +67,13 @@ export function FuncionarioCardActions({
       <AlertDialog.Root open={statusOpen} onOpenChange={setStatusOpen}>
         <AlertDialog.Trigger
           render={
-            <Button type="button" variant="secondary" size="sm">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              className="w-full"
+            >
+              <Power aria-hidden="true" />
               {ativo ? "Desativar" : "Ativar"}
             </Button>
           }

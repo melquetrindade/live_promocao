@@ -91,10 +91,7 @@ export async function openLive(
       }
 
       const openingTime = new Date();
-      if (
-        !currentLive.dataFechamento ||
-        currentLive.dataFechamento < openingTime
-      ) {
+      if (!currentLive.dataFechamento || currentLive.dataFechamento < openingTime) {
         return {
           error: "Não é possível abrir a live após a data de fechamento.",
           success: false,

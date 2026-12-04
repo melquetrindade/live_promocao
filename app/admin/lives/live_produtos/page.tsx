@@ -97,8 +97,8 @@ async function AuthenticatedLiveProdutos({
         ) : (
           <div className="mt-6 overflow-x-auto rounded-lg border border-border">
             <table className="w-full min-w-[700px] text-left text-sm">
-              <thead className="bg-blue-600 text-white">
-                <tr className="border-b border-blue-700">
+              <thead className="bg-black text-white">
+                <tr className="border-b border-gray-800">
                   <th scope="col" className="px-4 py-3 font-medium">
                     Nome
                   </th>

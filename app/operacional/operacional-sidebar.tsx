@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { LogOut, Menu, Radio } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { LayoutDashboard, LogOut, Menu, Radio } from "lucide-react";
 import { logout } from "../_actions/logout";
 import { Button } from "../components/ui/button";
 import {
@@ -15,7 +17,11 @@ type OperacionalSidebarProps = {
   employeeName: string;
 };
 
-function SidebarContent({ employeeName }: OperacionalSidebarProps) {
+function SidebarContent({
+  employeeName,
+  onNavigate,
+}: OperacionalSidebarProps & { onNavigate?: () => void }) {
+  const pathname = usePathname();
   const nameParts = employeeName.trim().split(/\s+/).filter(Boolean);
   const initials =
     nameParts.length > 1
@@ -46,15 +52,32 @@ function SidebarContent({ employeeName }: OperacionalSidebarProps) {
         aria-label="Navegação operacional"
         className="flex flex-1 flex-col gap-3 p-3"
       >
-        <Button
-          type="button"
-          variant="ghost"
-          aria-disabled="true"
-          className="h-11 w-full justify-start gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground/80"
+        <Link
+          href="/operacional"
+          onClick={onNavigate}
+          aria-current={pathname === "/operacional" ? "page" : undefined}
+          className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-sidebar-ring ${
+            pathname === "/operacional"
+              ? "bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent/80"
+              : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground"
+          }`}
+        >
+          <LayoutDashboard aria-hidden="true" className="size-4" />
+          Dashboard
+        </Link>
+        <Link
+          href="/operacional/lives"
+          onClick={onNavigate}
+          aria-current={pathname === "/operacional/lives" ? "page" : undefined}
+          className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-sidebar-ring ${
+            pathname === "/operacional/lives"
+              ? "bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent/80"
+              : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground"
+          }`}
         >
           <Radio aria-hidden="true" className="size-4" />
           Lives
-        </Button>
+        </Link>
       </nav>
 
       <div className="border-t border-sidebar-border p-4">
@@ -81,7 +104,10 @@ export function OperacionalSidebar({
   return (
     <>
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 border-r border-sidebar-border lg:block">
-        <SidebarContent employeeName={employeeName} />
+        <SidebarContent
+          employeeName={employeeName}
+          onNavigate={() => setOpen(false)}
+        />
       </aside>
 
       <div className="flex min-h-16 items-center gap-3 border-b border-border px-4 lg:hidden">
@@ -98,7 +124,10 @@ export function OperacionalSidebar({
             className="w-72 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground"
           >
             <SheetTitle className="sr-only">Menu operacional</SheetTitle>
-            <SidebarContent employeeName={employeeName} />
+            <SidebarContent
+              employeeName={employeeName}
+              onNavigate={() => setOpen(false)}
+            />
           </SheetContent>
         </Sheet>
         <span className="text-sm font-semibold">Área operacional</span>

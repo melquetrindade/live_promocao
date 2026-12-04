@@ -54,7 +54,7 @@ export default async function EditLivePage({ params }: EditLivePageProps) {
     }),
   ]);
 
-  if (!live || (live.status !== "ABERTA" && live.status !== "AGENDADA")) {
+  if (!live || live.status !== "AGENDADA") {
     redirect("/admin/lives");
   }
 
@@ -64,7 +64,7 @@ export default async function EditLivePage({ params }: EditLivePageProps) {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Editar live</h1>
           <p className="mt-2 text-muted-foreground">
-            Atualize as informações da live aberta ou agendada.
+            Atualize as informações da live agendada.
           </p>
         </div>
         <LiveForm

@@ -82,19 +82,25 @@ export function LiveCardActions({
   return (
     <>
       {canManage && (
-        <div className="col-span-full grid w-full grid-cols-3 gap-2">
-          <Link
-            href={`/admin/lives/formulario/${liveId}`}
-            prefetch={false}
-            className={buttonVariants({
-              variant: "outline",
-              size: "sm",
-              className: "w-full",
-            })}
-          >
-            <Pencil aria-hidden="true" />
-            Editar
-          </Link>
+        <div
+          className={`col-span-full grid w-full gap-2 ${
+            status === "AGENDADA" ? "grid-cols-3" : "grid-cols-2"
+          }`}
+        >
+          {status === "AGENDADA" && (
+            <Link
+              href={`/admin/lives/formulario/${liveId}`}
+              prefetch={false}
+              className={buttonVariants({
+                variant: "outline",
+                size: "sm",
+                className: "w-full",
+              })}
+            >
+              <Pencil aria-hidden="true" />
+              Editar
+            </Link>
+          )}
 
           <AlertDialog.Root open={deleteOpen} onOpenChange={setDeleteOpen}>
             <AlertDialog.Trigger
@@ -199,7 +205,7 @@ export function LiveCardActions({
         <Button
           type="button"
           size="sm"
-          className="col-span-full"
+          className="col-span-full border-green-600 bg-green-600 text-white hover:bg-green-700 hover:text-white"
           render={
             <Link href={`/admin/lives/live_pedidos?id=${liveId}`} />
           }

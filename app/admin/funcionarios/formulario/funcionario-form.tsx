@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   type CreateFuncionarioState,
 } from "@/app/_actions/create_funcionarios";
@@ -176,7 +177,19 @@ export function FuncionarioForm({
             <Alert variant="destructive">{state.error}</Alert>
           )}
         </CardContent>
-        <CardFooter className="justify-end">
+        <CardFooter
+          className={funcionarioId !== undefined ? "justify-between" : "justify-end"}
+        >
+          {funcionarioId !== undefined && (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={pending}
+              render={<Link href="/admin/funcionarios" />}
+            >
+              Cancelar
+            </Button>
+          )}
           <Button
             type="submit"
             disabled={pending || empresas.length === 0}

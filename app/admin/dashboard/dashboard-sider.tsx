@@ -10,8 +10,6 @@ import {
   Menu,
   Package,
   Radio,
-  ShoppingCart,
-  UserRound,
 } from "lucide-react";
 import { logout } from "../../_actions/logout";
 import { Button } from "../../components/ui/button";
@@ -28,8 +26,6 @@ export type AdminSection =
   | "empresas"
   | "lives"
   | "produtos"
-  | "clientes"
-  | "pedidos"
   | "funcionarios";
 
 type DashboardSidebarProps = { administratorName: string };
@@ -58,18 +54,6 @@ const navigationItems = [
     href: "/admin/produtos",
     activePage: "produtos",
     Icon: Package,
-  },
-  {
-    label: "Clientes",
-    href: "/admin/clientes",
-    activePage: "clientes",
-    Icon: UserRound,
-  },
-  {
-    label: "Pedidos",
-    href: "/admin/pedidos",
-    activePage: "pedidos",
-    Icon: ShoppingCart,
   },
   {
     label: "Funcionários",

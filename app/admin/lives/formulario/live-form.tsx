@@ -135,11 +135,24 @@ export function LiveForm({
             <label htmlFor="empresaId" className="text-sm font-medium">
               Empresa
             </label>
+            {liveId !== undefined && (
+              <>
+                <input
+                  type="hidden"
+                  name="empresaId"
+                  value={initialValues?.empresaId ?? ""}
+                />
+                <p className="text-sm text-muted-foreground">
+                  A empresa vinculada não pode ser alterada após a criação da
+                  live.
+                </p>
+              </>
+            )}
             <select
               id="empresaId"
               name="empresaId"
               required
-              disabled={pending || empresas.length === 0}
+              disabled={pending || empresas.length === 0 || liveId !== undefined}
               defaultValue={initialValues?.empresaId ?? ""}
               className={inputClassName}
             >

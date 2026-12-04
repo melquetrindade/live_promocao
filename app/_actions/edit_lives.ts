@@ -100,7 +100,7 @@ export async function editLive(
   const [live, empresa, nomeEmUso] = await Promise.all([
     db.live.findUnique({
       where: { id: liveId },
-      select: { id: true, status: true },
+      select: { id: true, status: true, empresaId: true },
     }),
     db.empresa.findUnique({
       where: { id: empresaId },
@@ -115,19 +115,28 @@ export async function editLive(
     }),
   ]);
 
-  if (!live || (live.status !== "ABERTA" && live.status !== "AGENDADA")) {
+  if (!live || live.status !== "AGENDADA") {
     return {
-      error: "Somente lives abertas ou agendadas podem ser editadas.",
+      error: "Somente lives agendadas podem ser editadas.",
     };
   }
   if (!empresa) return { error: "A empresa selecionada não existe." };
+  if (empresaId !== live.empresaId) {
+    return {
+      error: "A empresa vinculada à live não pode ser alterada após a criação.",
+    };
+  }
   if (nomeEmUso) {
     return { error: "Já existe uma live com esse nome. Escolha outro nome." };
   }
 
   try {
     const result = await db.live.updateMany({
-      where: { id: liveId, status: { in: ["ABERTA", "AGENDADA"] } },
+      where: {
+        id: liveId,
+        empresaId: live.empresaId,
+        status: "AGENDADA",
+      },
       data: {
         nome,
         dataAbertura,
@@ -139,7 +148,7 @@ export async function editLive(
 
     if (result.count === 0) {
       return {
-        error: "A live não está mais aberta ou agendada e não pode ser editada.",
+        error: "A live não está mais agendada e não pode ser editada.",
       };
     }
   } catch (error) {
