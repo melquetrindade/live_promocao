@@ -60,7 +60,8 @@ export const ModelName = {
   LiveProduto: 'LiveProduto',
   Pedido: 'Pedido',
   ItemPedido: 'ItemPedido',
-  AnotacaoLive: 'AnotacaoLive'
+  AnotacaoLive: 'AnotacaoLive',
+  AnotacaoPedido: 'AnotacaoPedido'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -190,6 +191,17 @@ export const AnotacaoLiveScalarFieldEnum = {
 } as const
 
 export type AnotacaoLiveScalarFieldEnum = (typeof AnotacaoLiveScalarFieldEnum)[keyof typeof AnotacaoLiveScalarFieldEnum]
+
+
+export const AnotacaoPedidoScalarFieldEnum = {
+  id: 'id',
+  anotacao: 'anotacao',
+  pedidoId: 'pedidoId',
+  funcionarioId: 'funcionarioId',
+  dataCriacao: 'dataCriacao'
+} as const
+
+export type AnotacaoPedidoScalarFieldEnum = (typeof AnotacaoPedidoScalarFieldEnum)[keyof typeof AnotacaoPedidoScalarFieldEnum]
 
 
 export const SortOrder = {

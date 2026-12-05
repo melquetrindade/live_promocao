@@ -52,6 +52,7 @@ export async function getProdutos(
           estoque: true,
           preco: true,
           ativo: true,
+          descricao: true,
           empresa: {
             select: { nome: true },
           },

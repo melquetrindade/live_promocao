@@ -91,3 +91,8 @@ export type ItemPedido = Prisma.ItemPedidoModel
  * 
  */
 export type AnotacaoLive = Prisma.AnotacaoLiveModel
+/**
+ * Model AnotacaoPedido
+ * 
+ */
+export type AnotacaoPedido = Prisma.AnotacaoPedidoModel

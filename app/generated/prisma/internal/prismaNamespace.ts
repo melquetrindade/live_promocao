@@ -406,7 +406,8 @@ export const ModelName = {
   LiveProduto: 'LiveProduto',
   Pedido: 'Pedido',
   ItemPedido: 'ItemPedido',
-  AnotacaoLive: 'AnotacaoLive'
+  AnotacaoLive: 'AnotacaoLive',
+  AnotacaoPedido: 'AnotacaoPedido'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "empresa" | "funcionario" | "credencial" | "produto" | "cliente" | "live" | "liveProduto" | "pedido" | "itemPedido" | "anotacaoLive"
+    modelProps: "empresa" | "funcionario" | "credencial" | "produto" | "cliente" | "live" | "liveProduto" | "pedido" | "itemPedido" | "anotacaoLive" | "anotacaoPedido"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1166,6 +1167,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AnotacaoPedido: {
+      payload: Prisma.$AnotacaoPedidoPayload<ExtArgs>
+      fields: Prisma.AnotacaoPedidoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AnotacaoPedidoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnotacaoPedidoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AnotacaoPedidoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnotacaoPedidoPayload>
+        }
+        findFirst: {
+          args: Prisma.AnotacaoPedidoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnotacaoPedidoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AnotacaoPedidoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnotacaoPedidoPayload>
+        }
+        findMany: {
+          args: Prisma.AnotacaoPedidoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnotacaoPedidoPayload>[]
+        }
+        create: {
+          args: Prisma.AnotacaoPedidoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnotacaoPedidoPayload>
+        }
+        createMany: {
+          args: Prisma.AnotacaoPedidoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AnotacaoPedidoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnotacaoPedidoPayload>[]
+        }
+        delete: {
+          args: Prisma.AnotacaoPedidoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnotacaoPedidoPayload>
+        }
+        update: {
+          args: Prisma.AnotacaoPedidoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnotacaoPedidoPayload>
+        }
+        deleteMany: {
+          args: Prisma.AnotacaoPedidoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AnotacaoPedidoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AnotacaoPedidoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnotacaoPedidoPayload>[]
+        }
+        upsert: {
+          args: Prisma.AnotacaoPedidoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnotacaoPedidoPayload>
+        }
+        aggregate: {
+          args: Prisma.AnotacaoPedidoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAnotacaoPedido>
+        }
+        groupBy: {
+          args: Prisma.AnotacaoPedidoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnotacaoPedidoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AnotacaoPedidoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnotacaoPedidoCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1316,6 +1391,17 @@ export const AnotacaoLiveScalarFieldEnum = {
 } as const
 
 export type AnotacaoLiveScalarFieldEnum = (typeof AnotacaoLiveScalarFieldEnum)[keyof typeof AnotacaoLiveScalarFieldEnum]
+
+
+export const AnotacaoPedidoScalarFieldEnum = {
+  id: 'id',
+  anotacao: 'anotacao',
+  pedidoId: 'pedidoId',
+  funcionarioId: 'funcionarioId',
+  dataCriacao: 'dataCriacao'
+} as const
+
+export type AnotacaoPedidoScalarFieldEnum = (typeof AnotacaoPedidoScalarFieldEnum)[keyof typeof AnotacaoPedidoScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1627,6 +1713,7 @@ export type GlobalOmitConfig = {
   pedido?: Prisma.PedidoOmit
   itemPedido?: Prisma.ItemPedidoOmit
   anotacaoLive?: Prisma.AnotacaoLiveOmit
+  anotacaoPedido?: Prisma.AnotacaoPedidoOmit
 }
 
 /* Types for Logging */

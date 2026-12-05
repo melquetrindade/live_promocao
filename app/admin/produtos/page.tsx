@@ -16,6 +16,7 @@ import { ProdutoCardActions } from "./produto-card-actions";
 import { ProdutoEmpresaFilter } from "./produto-empresa-filter";
 import { ProdutoActionFeedback } from "./produto-action-feedback";
 import { ProdutoSearch } from "./produto-search";
+import { ProdutoDescricaoDialog } from "./produto-descricao-dialog";
 import type { ProdutoStatusFilter } from "../../_actions/get_produtos";
 
 type ProdutosPageProps = {
@@ -118,15 +119,22 @@ async function AuthenticatedProdutos({ searchParams }: ProdutosPageProps) {
                   <CardTitle className="min-w-0 text-white">
                     {produto.nome}
                   </CardTitle>
-                  <Badge
-                    className={
-                      produto.ativo
-                        ? "shrink-0 border-transparent bg-blue-600 text-white"
-                        : "shrink-0 border-transparent bg-gray-500 text-white"
-                    }
-                  >
-                    {produto.ativo ? "Ativo" : "Inativo"}
-                  </Badge>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <Badge
+                      className={
+                        produto.ativo
+                          ? "shrink-0 border-transparent bg-blue-600 text-white"
+                          : "shrink-0 border-transparent bg-gray-500 text-white"
+                      }
+                    >
+                      {produto.ativo ? "Ativo" : "Inativo"}
+                    </Badge>
+                    <ProdutoDescricaoDialog
+                      produtoId={produto.id}
+                      produtoNome={produto.nome}
+                      descricao={produto.descricao}
+                    />
+                  </div>
                 </CardHeader>
                 <CardContent className="space-y-2 py-4">
                   <p>

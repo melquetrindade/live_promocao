@@ -11,6 +11,7 @@ type LiveFiltersProps = {
   empresaId: string;
   dataInicio: string;
   dataFim: string;
+  basePath?: string;
 };
 
 const inputClassName =
@@ -21,6 +22,7 @@ export function LiveFilters({
   empresaId: initialEmpresaId,
   dataInicio: initialDataInicio,
   dataFim: initialDataFim,
+  basePath = "/admin/lives",
 }: LiveFiltersProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -45,7 +47,7 @@ export function LiveFilters({
     setError(null);
     setOpen(false);
     const query = params.toString();
-    router.push(query ? `/admin/lives?${query}` : "/admin/lives", {
+    router.push(query ? `${basePath}?${query}` : basePath, {
       scroll: false,
     });
   }
@@ -56,7 +58,7 @@ export function LiveFilters({
     setDataFim("");
     setError(null);
     setOpen(false);
-    router.push("/admin/lives", { scroll: false });
+    router.push(basePath, { scroll: false });
   }
 
   return (

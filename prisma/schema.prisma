@@ -57,6 +57,7 @@ model Funcionario {
   credencial        Credencial?
   pedidosDespacho   Pedido[]        @relation("FuncionarioDespacho")
   anotacoesLive     AnotacaoLive[]
+  anotacoesPedido   AnotacaoPedido[]
 
   @@map("funcionario")
 }
@@ -146,6 +147,7 @@ model Pedido {
   funcionarioDespacho Funcionario? @relation("FuncionarioDespacho", fields: [funcionarioDespachoId], references: [id])
   live                Live         @relation(fields: [liveId], references: [id])
   itens               ItemPedido[]
+  anotacoes           AnotacaoPedido[]
 
   @@map("pedido")
 }
@@ -174,4 +176,19 @@ model AnotacaoLive {
   funcionario Funcionario @relation(fields: [funcionarioId], references: [id])
 
   @@map("anotacao_live")
+}
+
+model AnotacaoPedido {
+  id            Int      @id @default(autoincrement())
+  anotacao      String
+  pedidoId      Int      @map("pedido_id")
+  funcionarioId Int      @map("funcionario_id")
+  dataCriacao   DateTime @default(now()) @map("data_criacao")
+
+  pedido      Pedido      @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  funcionario Funcionario @relation(fields: [funcionarioId], references: [id])
+
+  @@index([pedidoId, dataCriacao])
+  @@index([funcionarioId])
+  @@map("anotacao_pedido")
 }

@@ -1,10 +1,13 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ShoppingBag } from "lucide-react";
 import { db } from "../../../../_lib/prisma";
+import { getAuthenticatedFuncionario } from "../../../../_lib/auth";
 import { syncLiveStatuses } from "../../../../_lib/sync-live-statuses";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { PedidoAnotacoes } from "../../../../components/pedido-anotacoes";
+import { PedidoStatusControl } from "../../../../components/pedido-status-control";
 
 type LiveOrdersPageProps = {
   params: Promise<{ liveId: string }>;
@@ -13,6 +16,12 @@ type LiveOrdersPageProps = {
 export default async function LiveOrdersPage({
   params,
 }: LiveOrdersPageProps) {
+  const funcionario = await getAuthenticatedFuncionario();
+
+  if (!funcionario) {
+    redirect("/");
+  }
+
   const { liveId: liveIdParam } = await params;
   const liveId = Number(liveIdParam);
 
@@ -38,6 +47,16 @@ export default async function LiveOrdersPage({
           status: true,
           total: true,
           dataCriacao: true,
+          anotacoes: {
+            orderBy: { dataCriacao: "asc" },
+            select: {
+              id: true,
+              anotacao: true,
+              dataCriacao: true,
+              funcionarioId: true,
+              funcionario: { select: { nome: true } },
+            },
+          },
           cliente: {
             select: { instagram: true },
           },
@@ -111,14 +130,25 @@ export default async function LiveOrdersPage({
                   <span className="shrink-0 rounded-full bg-emerald-600 px-2.5 py-1 text-[9px] font-semibold">
                     {pedido.status}
                   </span>
-                  <p className="ml-auto shrink-0 whitespace-nowrap text-[9px] text-white/70 sm:text-[10px]">
-                    Criado{" "}
-                    {pedido.dataCriacao.toLocaleString("pt-BR", {
-                      dateStyle: "short",
-                      timeStyle: "short",
-                      timeZone: "America/Sao_Paulo",
-                    })}
-                  </p>
+                  <div className="ml-auto flex shrink-0 items-center gap-1">
+                    <p className="whitespace-nowrap text-[9px] text-white/70 sm:text-[10px]">
+                      Criado{" "}
+                      {pedido.dataCriacao.toLocaleString("pt-BR", {
+                        dateStyle: "short",
+                        timeStyle: "short",
+                        timeZone: "America/Sao_Paulo",
+                      })}
+                    </p>
+                    <PedidoAnotacoes
+                      pedidoId={pedido.id}
+                      funcionarioId={funcionario.id}
+                      isAdmin={funcionario.cargo === "ADMINISTRADOR"}
+                      anotacoes={pedido.anotacoes.map((anotacao) => ({
+                        ...anotacao,
+                        dataCriacao: anotacao.dataCriacao.toISOString(),
+                      }))}
+                    />
+                  </div>
                 </header>
 
                 <CardContent className="p-0">
@@ -191,6 +221,12 @@ export default async function LiveOrdersPage({
                   <p className="border-t border-border px-5 py-4 text-right text-sm font-bold sm:px-7 sm:text-base">
                     Total do pedido: {formatCurrency(Number(pedido.total))}
                   </p>
+                  <div className="flex justify-end border-t border-border p-4">
+                    <PedidoStatusControl
+                      pedidoId={pedido.id}
+                      status={pedido.status}
+                    />
+                  </div>
                 </CardContent>
               </Card>
             ))}
