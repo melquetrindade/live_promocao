@@ -253,6 +253,7 @@ export type PedidoWhereInput = {
   live?: Prisma.XOR<Prisma.LiveScalarRelationFilter, Prisma.LiveWhereInput>
   itens?: Prisma.ItemPedidoListRelationFilter
   anotacoes?: Prisma.AnotacaoPedidoListRelationFilter
+  enviosResumo?: Prisma.EnvioResumoListRelationFilter
 }
 
 export type PedidoOrderByWithRelationInput = {
@@ -268,6 +269,7 @@ export type PedidoOrderByWithRelationInput = {
   live?: Prisma.LiveOrderByWithRelationInput
   itens?: Prisma.ItemPedidoOrderByRelationAggregateInput
   anotacoes?: Prisma.AnotacaoPedidoOrderByRelationAggregateInput
+  enviosResumo?: Prisma.EnvioResumoOrderByRelationAggregateInput
 }
 
 export type PedidoWhereUniqueInput = Prisma.AtLeast<{
@@ -286,6 +288,7 @@ export type PedidoWhereUniqueInput = Prisma.AtLeast<{
   live?: Prisma.XOR<Prisma.LiveScalarRelationFilter, Prisma.LiveWhereInput>
   itens?: Prisma.ItemPedidoListRelationFilter
   anotacoes?: Prisma.AnotacaoPedidoListRelationFilter
+  enviosResumo?: Prisma.EnvioResumoListRelationFilter
 }, "id">
 
 export type PedidoOrderByWithAggregationInput = {
@@ -325,6 +328,7 @@ export type PedidoCreateInput = {
   live: Prisma.LiveCreateNestedOneWithoutPedidosInput
   itens?: Prisma.ItemPedidoCreateNestedManyWithoutPedidoInput
   anotacoes?: Prisma.AnotacaoPedidoCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoUncheckedCreateInput = {
@@ -337,6 +341,7 @@ export type PedidoUncheckedCreateInput = {
   dataCriacao?: Date | string
   itens?: Prisma.ItemPedidoUncheckedCreateNestedManyWithoutPedidoInput
   anotacoes?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoUpdateInput = {
@@ -348,6 +353,7 @@ export type PedidoUpdateInput = {
   live?: Prisma.LiveUpdateOneRequiredWithoutPedidosNestedInput
   itens?: Prisma.ItemPedidoUpdateManyWithoutPedidoNestedInput
   anotacoes?: Prisma.AnotacaoPedidoUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoUncheckedUpdateInput = {
@@ -360,6 +366,7 @@ export type PedidoUncheckedUpdateInput = {
   dataCriacao?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   itens?: Prisma.ItemPedidoUncheckedUpdateManyWithoutPedidoNestedInput
   anotacoes?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoCreateManyInput = {
@@ -607,6 +614,20 @@ export type PedidoUpdateOneRequiredWithoutAnotacoesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PedidoUpdateToOneWithWhereWithoutAnotacoesInput, Prisma.PedidoUpdateWithoutAnotacoesInput>, Prisma.PedidoUncheckedUpdateWithoutAnotacoesInput>
 }
 
+export type PedidoCreateNestedOneWithoutEnviosResumoInput = {
+  create?: Prisma.XOR<Prisma.PedidoCreateWithoutEnviosResumoInput, Prisma.PedidoUncheckedCreateWithoutEnviosResumoInput>
+  connectOrCreate?: Prisma.PedidoCreateOrConnectWithoutEnviosResumoInput
+  connect?: Prisma.PedidoWhereUniqueInput
+}
+
+export type PedidoUpdateOneRequiredWithoutEnviosResumoNestedInput = {
+  create?: Prisma.XOR<Prisma.PedidoCreateWithoutEnviosResumoInput, Prisma.PedidoUncheckedCreateWithoutEnviosResumoInput>
+  connectOrCreate?: Prisma.PedidoCreateOrConnectWithoutEnviosResumoInput
+  upsert?: Prisma.PedidoUpsertWithoutEnviosResumoInput
+  connect?: Prisma.PedidoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PedidoUpdateToOneWithWhereWithoutEnviosResumoInput, Prisma.PedidoUpdateWithoutEnviosResumoInput>, Prisma.PedidoUncheckedUpdateWithoutEnviosResumoInput>
+}
+
 export type PedidoCreateWithoutFuncionarioDespachoInput = {
   status?: $Enums.StatusPedido
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -615,6 +636,7 @@ export type PedidoCreateWithoutFuncionarioDespachoInput = {
   live: Prisma.LiveCreateNestedOneWithoutPedidosInput
   itens?: Prisma.ItemPedidoCreateNestedManyWithoutPedidoInput
   anotacoes?: Prisma.AnotacaoPedidoCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoUncheckedCreateWithoutFuncionarioDespachoInput = {
@@ -626,6 +648,7 @@ export type PedidoUncheckedCreateWithoutFuncionarioDespachoInput = {
   dataCriacao?: Date | string
   itens?: Prisma.ItemPedidoUncheckedCreateNestedManyWithoutPedidoInput
   anotacoes?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoCreateOrConnectWithoutFuncionarioDespachoInput = {
@@ -675,6 +698,7 @@ export type PedidoCreateWithoutClienteInput = {
   live: Prisma.LiveCreateNestedOneWithoutPedidosInput
   itens?: Prisma.ItemPedidoCreateNestedManyWithoutPedidoInput
   anotacoes?: Prisma.AnotacaoPedidoCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoUncheckedCreateWithoutClienteInput = {
@@ -686,6 +710,7 @@ export type PedidoUncheckedCreateWithoutClienteInput = {
   dataCriacao?: Date | string
   itens?: Prisma.ItemPedidoUncheckedCreateNestedManyWithoutPedidoInput
   anotacoes?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoCreateOrConnectWithoutClienteInput = {
@@ -722,6 +747,7 @@ export type PedidoCreateWithoutLiveInput = {
   funcionarioDespacho?: Prisma.FuncionarioCreateNestedOneWithoutPedidosDespachoInput
   itens?: Prisma.ItemPedidoCreateNestedManyWithoutPedidoInput
   anotacoes?: Prisma.AnotacaoPedidoCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoUncheckedCreateWithoutLiveInput = {
@@ -733,6 +759,7 @@ export type PedidoUncheckedCreateWithoutLiveInput = {
   dataCriacao?: Date | string
   itens?: Prisma.ItemPedidoUncheckedCreateNestedManyWithoutPedidoInput
   anotacoes?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoCreateOrConnectWithoutLiveInput = {
@@ -769,6 +796,7 @@ export type PedidoCreateWithoutItensInput = {
   funcionarioDespacho?: Prisma.FuncionarioCreateNestedOneWithoutPedidosDespachoInput
   live: Prisma.LiveCreateNestedOneWithoutPedidosInput
   anotacoes?: Prisma.AnotacaoPedidoCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoUncheckedCreateWithoutItensInput = {
@@ -780,6 +808,7 @@ export type PedidoUncheckedCreateWithoutItensInput = {
   liveId: number
   dataCriacao?: Date | string
   anotacoes?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoCreateOrConnectWithoutItensInput = {
@@ -806,6 +835,7 @@ export type PedidoUpdateWithoutItensInput = {
   funcionarioDespacho?: Prisma.FuncionarioUpdateOneWithoutPedidosDespachoNestedInput
   live?: Prisma.LiveUpdateOneRequiredWithoutPedidosNestedInput
   anotacoes?: Prisma.AnotacaoPedidoUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoUncheckedUpdateWithoutItensInput = {
@@ -817,6 +847,7 @@ export type PedidoUncheckedUpdateWithoutItensInput = {
   liveId?: Prisma.IntFieldUpdateOperationsInput | number
   dataCriacao?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   anotacoes?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoCreateWithoutAnotacoesInput = {
@@ -827,6 +858,7 @@ export type PedidoCreateWithoutAnotacoesInput = {
   funcionarioDespacho?: Prisma.FuncionarioCreateNestedOneWithoutPedidosDespachoInput
   live: Prisma.LiveCreateNestedOneWithoutPedidosInput
   itens?: Prisma.ItemPedidoCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoUncheckedCreateWithoutAnotacoesInput = {
@@ -838,6 +870,7 @@ export type PedidoUncheckedCreateWithoutAnotacoesInput = {
   liveId: number
   dataCriacao?: Date | string
   itens?: Prisma.ItemPedidoUncheckedCreateNestedManyWithoutPedidoInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedCreateNestedManyWithoutPedidoInput
 }
 
 export type PedidoCreateOrConnectWithoutAnotacoesInput = {
@@ -864,6 +897,7 @@ export type PedidoUpdateWithoutAnotacoesInput = {
   funcionarioDespacho?: Prisma.FuncionarioUpdateOneWithoutPedidosDespachoNestedInput
   live?: Prisma.LiveUpdateOneRequiredWithoutPedidosNestedInput
   itens?: Prisma.ItemPedidoUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoUncheckedUpdateWithoutAnotacoesInput = {
@@ -875,6 +909,69 @@ export type PedidoUncheckedUpdateWithoutAnotacoesInput = {
   liveId?: Prisma.IntFieldUpdateOperationsInput | number
   dataCriacao?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   itens?: Prisma.ItemPedidoUncheckedUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedUpdateManyWithoutPedidoNestedInput
+}
+
+export type PedidoCreateWithoutEnviosResumoInput = {
+  status?: $Enums.StatusPedido
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dataCriacao?: Date | string
+  cliente: Prisma.ClienteCreateNestedOneWithoutPedidosInput
+  funcionarioDespacho?: Prisma.FuncionarioCreateNestedOneWithoutPedidosDespachoInput
+  live: Prisma.LiveCreateNestedOneWithoutPedidosInput
+  itens?: Prisma.ItemPedidoCreateNestedManyWithoutPedidoInput
+  anotacoes?: Prisma.AnotacaoPedidoCreateNestedManyWithoutPedidoInput
+}
+
+export type PedidoUncheckedCreateWithoutEnviosResumoInput = {
+  id?: number
+  status?: $Enums.StatusPedido
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  clienteId: number
+  funcionarioDespachoId?: number | null
+  liveId: number
+  dataCriacao?: Date | string
+  itens?: Prisma.ItemPedidoUncheckedCreateNestedManyWithoutPedidoInput
+  anotacoes?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutPedidoInput
+}
+
+export type PedidoCreateOrConnectWithoutEnviosResumoInput = {
+  where: Prisma.PedidoWhereUniqueInput
+  create: Prisma.XOR<Prisma.PedidoCreateWithoutEnviosResumoInput, Prisma.PedidoUncheckedCreateWithoutEnviosResumoInput>
+}
+
+export type PedidoUpsertWithoutEnviosResumoInput = {
+  update: Prisma.XOR<Prisma.PedidoUpdateWithoutEnviosResumoInput, Prisma.PedidoUncheckedUpdateWithoutEnviosResumoInput>
+  create: Prisma.XOR<Prisma.PedidoCreateWithoutEnviosResumoInput, Prisma.PedidoUncheckedCreateWithoutEnviosResumoInput>
+  where?: Prisma.PedidoWhereInput
+}
+
+export type PedidoUpdateToOneWithWhereWithoutEnviosResumoInput = {
+  where?: Prisma.PedidoWhereInput
+  data: Prisma.XOR<Prisma.PedidoUpdateWithoutEnviosResumoInput, Prisma.PedidoUncheckedUpdateWithoutEnviosResumoInput>
+}
+
+export type PedidoUpdateWithoutEnviosResumoInput = {
+  status?: Prisma.EnumStatusPedidoFieldUpdateOperationsInput | $Enums.StatusPedido
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dataCriacao?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cliente?: Prisma.ClienteUpdateOneRequiredWithoutPedidosNestedInput
+  funcionarioDespacho?: Prisma.FuncionarioUpdateOneWithoutPedidosDespachoNestedInput
+  live?: Prisma.LiveUpdateOneRequiredWithoutPedidosNestedInput
+  itens?: Prisma.ItemPedidoUpdateManyWithoutPedidoNestedInput
+  anotacoes?: Prisma.AnotacaoPedidoUpdateManyWithoutPedidoNestedInput
+}
+
+export type PedidoUncheckedUpdateWithoutEnviosResumoInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusPedidoFieldUpdateOperationsInput | $Enums.StatusPedido
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  clienteId?: Prisma.IntFieldUpdateOperationsInput | number
+  funcionarioDespachoId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  liveId?: Prisma.IntFieldUpdateOperationsInput | number
+  dataCriacao?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  itens?: Prisma.ItemPedidoUncheckedUpdateManyWithoutPedidoNestedInput
+  anotacoes?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoCreateManyFuncionarioDespachoInput = {
@@ -894,6 +991,7 @@ export type PedidoUpdateWithoutFuncionarioDespachoInput = {
   live?: Prisma.LiveUpdateOneRequiredWithoutPedidosNestedInput
   itens?: Prisma.ItemPedidoUpdateManyWithoutPedidoNestedInput
   anotacoes?: Prisma.AnotacaoPedidoUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoUncheckedUpdateWithoutFuncionarioDespachoInput = {
@@ -905,6 +1003,7 @@ export type PedidoUncheckedUpdateWithoutFuncionarioDespachoInput = {
   dataCriacao?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   itens?: Prisma.ItemPedidoUncheckedUpdateManyWithoutPedidoNestedInput
   anotacoes?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoUncheckedUpdateManyWithoutFuncionarioDespachoInput = {
@@ -933,6 +1032,7 @@ export type PedidoUpdateWithoutClienteInput = {
   live?: Prisma.LiveUpdateOneRequiredWithoutPedidosNestedInput
   itens?: Prisma.ItemPedidoUpdateManyWithoutPedidoNestedInput
   anotacoes?: Prisma.AnotacaoPedidoUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoUncheckedUpdateWithoutClienteInput = {
@@ -944,6 +1044,7 @@ export type PedidoUncheckedUpdateWithoutClienteInput = {
   dataCriacao?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   itens?: Prisma.ItemPedidoUncheckedUpdateManyWithoutPedidoNestedInput
   anotacoes?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoUncheckedUpdateManyWithoutClienteInput = {
@@ -972,6 +1073,7 @@ export type PedidoUpdateWithoutLiveInput = {
   funcionarioDespacho?: Prisma.FuncionarioUpdateOneWithoutPedidosDespachoNestedInput
   itens?: Prisma.ItemPedidoUpdateManyWithoutPedidoNestedInput
   anotacoes?: Prisma.AnotacaoPedidoUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoUncheckedUpdateWithoutLiveInput = {
@@ -983,6 +1085,7 @@ export type PedidoUncheckedUpdateWithoutLiveInput = {
   dataCriacao?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   itens?: Prisma.ItemPedidoUncheckedUpdateManyWithoutPedidoNestedInput
   anotacoes?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutPedidoNestedInput
+  enviosResumo?: Prisma.EnvioResumoUncheckedUpdateManyWithoutPedidoNestedInput
 }
 
 export type PedidoUncheckedUpdateManyWithoutLiveInput = {
@@ -1002,11 +1105,13 @@ export type PedidoUncheckedUpdateManyWithoutLiveInput = {
 export type PedidoCountOutputType = {
   itens: number
   anotacoes: number
+  enviosResumo: number
 }
 
 export type PedidoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   itens?: boolean | PedidoCountOutputTypeCountItensArgs
   anotacoes?: boolean | PedidoCountOutputTypeCountAnotacoesArgs
+  enviosResumo?: boolean | PedidoCountOutputTypeCountEnviosResumoArgs
 }
 
 /**
@@ -1033,6 +1138,13 @@ export type PedidoCountOutputTypeCountAnotacoesArgs<ExtArgs extends runtime.Type
   where?: Prisma.AnotacaoPedidoWhereInput
 }
 
+/**
+ * PedidoCountOutputType without action
+ */
+export type PedidoCountOutputTypeCountEnviosResumoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnvioResumoWhereInput
+}
+
 
 export type PedidoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1047,6 +1159,7 @@ export type PedidoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   live?: boolean | Prisma.LiveDefaultArgs<ExtArgs>
   itens?: boolean | Prisma.Pedido$itensArgs<ExtArgs>
   anotacoes?: boolean | Prisma.Pedido$anotacoesArgs<ExtArgs>
+  enviosResumo?: boolean | Prisma.Pedido$enviosResumoArgs<ExtArgs>
   _count?: boolean | Prisma.PedidoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pedido"]>
 
@@ -1093,6 +1206,7 @@ export type PedidoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   live?: boolean | Prisma.LiveDefaultArgs<ExtArgs>
   itens?: boolean | Prisma.Pedido$itensArgs<ExtArgs>
   anotacoes?: boolean | Prisma.Pedido$anotacoesArgs<ExtArgs>
+  enviosResumo?: boolean | Prisma.Pedido$enviosResumoArgs<ExtArgs>
   _count?: boolean | Prisma.PedidoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PedidoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1114,6 +1228,7 @@ export type $PedidoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     live: Prisma.$LivePayload<ExtArgs>
     itens: Prisma.$ItemPedidoPayload<ExtArgs>[]
     anotacoes: Prisma.$AnotacaoPedidoPayload<ExtArgs>[]
+    enviosResumo: Prisma.$EnvioResumoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1522,6 +1637,7 @@ export interface Prisma__PedidoClient<T, Null = never, ExtArgs extends runtime.T
   live<T extends Prisma.LiveDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveDefaultArgs<ExtArgs>>): Prisma.Prisma__LiveClient<runtime.Types.Result.GetResult<Prisma.$LivePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   itens<T extends Prisma.Pedido$itensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pedido$itensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ItemPedidoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   anotacoes<T extends Prisma.Pedido$anotacoesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pedido$anotacoesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnotacaoPedidoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  enviosResumo<T extends Prisma.Pedido$enviosResumoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pedido$enviosResumoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnvioResumoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2023,6 +2139,30 @@ export type Pedido$anotacoesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.AnotacaoPedidoScalarFieldEnum | Prisma.AnotacaoPedidoScalarFieldEnum[]
+}
+
+/**
+ * Pedido.enviosResumo
+ */
+export type Pedido$enviosResumoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EnvioResumo
+   */
+  select?: Prisma.EnvioResumoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EnvioResumo
+   */
+  omit?: Prisma.EnvioResumoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnvioResumoInclude<ExtArgs> | null
+  where?: Prisma.EnvioResumoWhereInput
+  orderBy?: Prisma.EnvioResumoOrderByWithRelationInput | Prisma.EnvioResumoOrderByWithRelationInput[]
+  cursor?: Prisma.EnvioResumoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnvioResumoScalarFieldEnum | Prisma.EnvioResumoScalarFieldEnum[]
 }
 
 /**

@@ -244,6 +244,7 @@ export type LiveWhereInput = {
   liveProdutos?: Prisma.LiveProdutoListRelationFilter
   pedidos?: Prisma.PedidoListRelationFilter
   anotacoes?: Prisma.AnotacaoLiveListRelationFilter
+  disparosResumo?: Prisma.DisparoResumoListRelationFilter
 }
 
 export type LiveOrderByWithRelationInput = {
@@ -258,6 +259,7 @@ export type LiveOrderByWithRelationInput = {
   liveProdutos?: Prisma.LiveProdutoOrderByRelationAggregateInput
   pedidos?: Prisma.PedidoOrderByRelationAggregateInput
   anotacoes?: Prisma.AnotacaoLiveOrderByRelationAggregateInput
+  disparosResumo?: Prisma.DisparoResumoOrderByRelationAggregateInput
 }
 
 export type LiveWhereUniqueInput = Prisma.AtLeast<{
@@ -275,6 +277,7 @@ export type LiveWhereUniqueInput = Prisma.AtLeast<{
   liveProdutos?: Prisma.LiveProdutoListRelationFilter
   pedidos?: Prisma.PedidoListRelationFilter
   anotacoes?: Prisma.AnotacaoLiveListRelationFilter
+  disparosResumo?: Prisma.DisparoResumoListRelationFilter
 }, "id" | "nome">
 
 export type LiveOrderByWithAggregationInput = {
@@ -315,6 +318,7 @@ export type LiveCreateInput = {
   liveProdutos?: Prisma.LiveProdutoCreateNestedManyWithoutLiveInput
   pedidos?: Prisma.PedidoCreateNestedManyWithoutLiveInput
   anotacoes?: Prisma.AnotacaoLiveCreateNestedManyWithoutLiveInput
+  disparosResumo?: Prisma.DisparoResumoCreateNestedManyWithoutLiveInput
 }
 
 export type LiveUncheckedCreateInput = {
@@ -328,6 +332,7 @@ export type LiveUncheckedCreateInput = {
   liveProdutos?: Prisma.LiveProdutoUncheckedCreateNestedManyWithoutLiveInput
   pedidos?: Prisma.PedidoUncheckedCreateNestedManyWithoutLiveInput
   anotacoes?: Prisma.AnotacaoLiveUncheckedCreateNestedManyWithoutLiveInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedCreateNestedManyWithoutLiveInput
 }
 
 export type LiveUpdateInput = {
@@ -340,6 +345,7 @@ export type LiveUpdateInput = {
   liveProdutos?: Prisma.LiveProdutoUpdateManyWithoutLiveNestedInput
   pedidos?: Prisma.PedidoUpdateManyWithoutLiveNestedInput
   anotacoes?: Prisma.AnotacaoLiveUpdateManyWithoutLiveNestedInput
+  disparosResumo?: Prisma.DisparoResumoUpdateManyWithoutLiveNestedInput
 }
 
 export type LiveUncheckedUpdateInput = {
@@ -353,6 +359,7 @@ export type LiveUncheckedUpdateInput = {
   liveProdutos?: Prisma.LiveProdutoUncheckedUpdateManyWithoutLiveNestedInput
   pedidos?: Prisma.PedidoUncheckedUpdateManyWithoutLiveNestedInput
   anotacoes?: Prisma.AnotacaoLiveUncheckedUpdateManyWithoutLiveNestedInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedUpdateManyWithoutLiveNestedInput
 }
 
 export type LiveCreateManyInput = {
@@ -544,6 +551,20 @@ export type LiveUpdateOneRequiredWithoutAnotacoesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LiveUpdateToOneWithWhereWithoutAnotacoesInput, Prisma.LiveUpdateWithoutAnotacoesInput>, Prisma.LiveUncheckedUpdateWithoutAnotacoesInput>
 }
 
+export type LiveCreateNestedOneWithoutDisparosResumoInput = {
+  create?: Prisma.XOR<Prisma.LiveCreateWithoutDisparosResumoInput, Prisma.LiveUncheckedCreateWithoutDisparosResumoInput>
+  connectOrCreate?: Prisma.LiveCreateOrConnectWithoutDisparosResumoInput
+  connect?: Prisma.LiveWhereUniqueInput
+}
+
+export type LiveUpdateOneRequiredWithoutDisparosResumoNestedInput = {
+  create?: Prisma.XOR<Prisma.LiveCreateWithoutDisparosResumoInput, Prisma.LiveUncheckedCreateWithoutDisparosResumoInput>
+  connectOrCreate?: Prisma.LiveCreateOrConnectWithoutDisparosResumoInput
+  upsert?: Prisma.LiveUpsertWithoutDisparosResumoInput
+  connect?: Prisma.LiveWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LiveUpdateToOneWithWhereWithoutDisparosResumoInput, Prisma.LiveUpdateWithoutDisparosResumoInput>, Prisma.LiveUncheckedUpdateWithoutDisparosResumoInput>
+}
+
 export type LiveCreateWithoutEmpresaInput = {
   nome: string
   status?: $Enums.StatusLive
@@ -553,6 +574,7 @@ export type LiveCreateWithoutEmpresaInput = {
   liveProdutos?: Prisma.LiveProdutoCreateNestedManyWithoutLiveInput
   pedidos?: Prisma.PedidoCreateNestedManyWithoutLiveInput
   anotacoes?: Prisma.AnotacaoLiveCreateNestedManyWithoutLiveInput
+  disparosResumo?: Prisma.DisparoResumoCreateNestedManyWithoutLiveInput
 }
 
 export type LiveUncheckedCreateWithoutEmpresaInput = {
@@ -565,6 +587,7 @@ export type LiveUncheckedCreateWithoutEmpresaInput = {
   liveProdutos?: Prisma.LiveProdutoUncheckedCreateNestedManyWithoutLiveInput
   pedidos?: Prisma.PedidoUncheckedCreateNestedManyWithoutLiveInput
   anotacoes?: Prisma.AnotacaoLiveUncheckedCreateNestedManyWithoutLiveInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedCreateNestedManyWithoutLiveInput
 }
 
 export type LiveCreateOrConnectWithoutEmpresaInput = {
@@ -615,6 +638,7 @@ export type LiveCreateWithoutLiveProdutosInput = {
   empresa: Prisma.EmpresaCreateNestedOneWithoutLivesInput
   pedidos?: Prisma.PedidoCreateNestedManyWithoutLiveInput
   anotacoes?: Prisma.AnotacaoLiveCreateNestedManyWithoutLiveInput
+  disparosResumo?: Prisma.DisparoResumoCreateNestedManyWithoutLiveInput
 }
 
 export type LiveUncheckedCreateWithoutLiveProdutosInput = {
@@ -627,6 +651,7 @@ export type LiveUncheckedCreateWithoutLiveProdutosInput = {
   empresaId: number
   pedidos?: Prisma.PedidoUncheckedCreateNestedManyWithoutLiveInput
   anotacoes?: Prisma.AnotacaoLiveUncheckedCreateNestedManyWithoutLiveInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedCreateNestedManyWithoutLiveInput
 }
 
 export type LiveCreateOrConnectWithoutLiveProdutosInput = {
@@ -654,6 +679,7 @@ export type LiveUpdateWithoutLiveProdutosInput = {
   empresa?: Prisma.EmpresaUpdateOneRequiredWithoutLivesNestedInput
   pedidos?: Prisma.PedidoUpdateManyWithoutLiveNestedInput
   anotacoes?: Prisma.AnotacaoLiveUpdateManyWithoutLiveNestedInput
+  disparosResumo?: Prisma.DisparoResumoUpdateManyWithoutLiveNestedInput
 }
 
 export type LiveUncheckedUpdateWithoutLiveProdutosInput = {
@@ -666,6 +692,7 @@ export type LiveUncheckedUpdateWithoutLiveProdutosInput = {
   empresaId?: Prisma.IntFieldUpdateOperationsInput | number
   pedidos?: Prisma.PedidoUncheckedUpdateManyWithoutLiveNestedInput
   anotacoes?: Prisma.AnotacaoLiveUncheckedUpdateManyWithoutLiveNestedInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedUpdateManyWithoutLiveNestedInput
 }
 
 export type LiveCreateWithoutPedidosInput = {
@@ -677,6 +704,7 @@ export type LiveCreateWithoutPedidosInput = {
   empresa: Prisma.EmpresaCreateNestedOneWithoutLivesInput
   liveProdutos?: Prisma.LiveProdutoCreateNestedManyWithoutLiveInput
   anotacoes?: Prisma.AnotacaoLiveCreateNestedManyWithoutLiveInput
+  disparosResumo?: Prisma.DisparoResumoCreateNestedManyWithoutLiveInput
 }
 
 export type LiveUncheckedCreateWithoutPedidosInput = {
@@ -689,6 +717,7 @@ export type LiveUncheckedCreateWithoutPedidosInput = {
   empresaId: number
   liveProdutos?: Prisma.LiveProdutoUncheckedCreateNestedManyWithoutLiveInput
   anotacoes?: Prisma.AnotacaoLiveUncheckedCreateNestedManyWithoutLiveInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedCreateNestedManyWithoutLiveInput
 }
 
 export type LiveCreateOrConnectWithoutPedidosInput = {
@@ -716,6 +745,7 @@ export type LiveUpdateWithoutPedidosInput = {
   empresa?: Prisma.EmpresaUpdateOneRequiredWithoutLivesNestedInput
   liveProdutos?: Prisma.LiveProdutoUpdateManyWithoutLiveNestedInput
   anotacoes?: Prisma.AnotacaoLiveUpdateManyWithoutLiveNestedInput
+  disparosResumo?: Prisma.DisparoResumoUpdateManyWithoutLiveNestedInput
 }
 
 export type LiveUncheckedUpdateWithoutPedidosInput = {
@@ -728,6 +758,7 @@ export type LiveUncheckedUpdateWithoutPedidosInput = {
   empresaId?: Prisma.IntFieldUpdateOperationsInput | number
   liveProdutos?: Prisma.LiveProdutoUncheckedUpdateManyWithoutLiveNestedInput
   anotacoes?: Prisma.AnotacaoLiveUncheckedUpdateManyWithoutLiveNestedInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedUpdateManyWithoutLiveNestedInput
 }
 
 export type LiveCreateWithoutAnotacoesInput = {
@@ -739,6 +770,7 @@ export type LiveCreateWithoutAnotacoesInput = {
   empresa: Prisma.EmpresaCreateNestedOneWithoutLivesInput
   liveProdutos?: Prisma.LiveProdutoCreateNestedManyWithoutLiveInput
   pedidos?: Prisma.PedidoCreateNestedManyWithoutLiveInput
+  disparosResumo?: Prisma.DisparoResumoCreateNestedManyWithoutLiveInput
 }
 
 export type LiveUncheckedCreateWithoutAnotacoesInput = {
@@ -751,6 +783,7 @@ export type LiveUncheckedCreateWithoutAnotacoesInput = {
   empresaId: number
   liveProdutos?: Prisma.LiveProdutoUncheckedCreateNestedManyWithoutLiveInput
   pedidos?: Prisma.PedidoUncheckedCreateNestedManyWithoutLiveInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedCreateNestedManyWithoutLiveInput
 }
 
 export type LiveCreateOrConnectWithoutAnotacoesInput = {
@@ -778,6 +811,7 @@ export type LiveUpdateWithoutAnotacoesInput = {
   empresa?: Prisma.EmpresaUpdateOneRequiredWithoutLivesNestedInput
   liveProdutos?: Prisma.LiveProdutoUpdateManyWithoutLiveNestedInput
   pedidos?: Prisma.PedidoUpdateManyWithoutLiveNestedInput
+  disparosResumo?: Prisma.DisparoResumoUpdateManyWithoutLiveNestedInput
 }
 
 export type LiveUncheckedUpdateWithoutAnotacoesInput = {
@@ -790,6 +824,73 @@ export type LiveUncheckedUpdateWithoutAnotacoesInput = {
   empresaId?: Prisma.IntFieldUpdateOperationsInput | number
   liveProdutos?: Prisma.LiveProdutoUncheckedUpdateManyWithoutLiveNestedInput
   pedidos?: Prisma.PedidoUncheckedUpdateManyWithoutLiveNestedInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedUpdateManyWithoutLiveNestedInput
+}
+
+export type LiveCreateWithoutDisparosResumoInput = {
+  nome: string
+  status?: $Enums.StatusLive
+  dataAbertura: Date | string
+  dataFechamento?: Date | string | null
+  metaArrecadacao?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  empresa: Prisma.EmpresaCreateNestedOneWithoutLivesInput
+  liveProdutos?: Prisma.LiveProdutoCreateNestedManyWithoutLiveInput
+  pedidos?: Prisma.PedidoCreateNestedManyWithoutLiveInput
+  anotacoes?: Prisma.AnotacaoLiveCreateNestedManyWithoutLiveInput
+}
+
+export type LiveUncheckedCreateWithoutDisparosResumoInput = {
+  id?: number
+  nome: string
+  status?: $Enums.StatusLive
+  dataAbertura: Date | string
+  dataFechamento?: Date | string | null
+  metaArrecadacao?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  empresaId: number
+  liveProdutos?: Prisma.LiveProdutoUncheckedCreateNestedManyWithoutLiveInput
+  pedidos?: Prisma.PedidoUncheckedCreateNestedManyWithoutLiveInput
+  anotacoes?: Prisma.AnotacaoLiveUncheckedCreateNestedManyWithoutLiveInput
+}
+
+export type LiveCreateOrConnectWithoutDisparosResumoInput = {
+  where: Prisma.LiveWhereUniqueInput
+  create: Prisma.XOR<Prisma.LiveCreateWithoutDisparosResumoInput, Prisma.LiveUncheckedCreateWithoutDisparosResumoInput>
+}
+
+export type LiveUpsertWithoutDisparosResumoInput = {
+  update: Prisma.XOR<Prisma.LiveUpdateWithoutDisparosResumoInput, Prisma.LiveUncheckedUpdateWithoutDisparosResumoInput>
+  create: Prisma.XOR<Prisma.LiveCreateWithoutDisparosResumoInput, Prisma.LiveUncheckedCreateWithoutDisparosResumoInput>
+  where?: Prisma.LiveWhereInput
+}
+
+export type LiveUpdateToOneWithWhereWithoutDisparosResumoInput = {
+  where?: Prisma.LiveWhereInput
+  data: Prisma.XOR<Prisma.LiveUpdateWithoutDisparosResumoInput, Prisma.LiveUncheckedUpdateWithoutDisparosResumoInput>
+}
+
+export type LiveUpdateWithoutDisparosResumoInput = {
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusLiveFieldUpdateOperationsInput | $Enums.StatusLive
+  dataAbertura?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataFechamento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  metaArrecadacao?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  empresa?: Prisma.EmpresaUpdateOneRequiredWithoutLivesNestedInput
+  liveProdutos?: Prisma.LiveProdutoUpdateManyWithoutLiveNestedInput
+  pedidos?: Prisma.PedidoUpdateManyWithoutLiveNestedInput
+  anotacoes?: Prisma.AnotacaoLiveUpdateManyWithoutLiveNestedInput
+}
+
+export type LiveUncheckedUpdateWithoutDisparosResumoInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusLiveFieldUpdateOperationsInput | $Enums.StatusLive
+  dataAbertura?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataFechamento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  metaArrecadacao?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  empresaId?: Prisma.IntFieldUpdateOperationsInput | number
+  liveProdutos?: Prisma.LiveProdutoUncheckedUpdateManyWithoutLiveNestedInput
+  pedidos?: Prisma.PedidoUncheckedUpdateManyWithoutLiveNestedInput
+  anotacoes?: Prisma.AnotacaoLiveUncheckedUpdateManyWithoutLiveNestedInput
 }
 
 export type LiveCreateManyEmpresaInput = {
@@ -810,6 +911,7 @@ export type LiveUpdateWithoutEmpresaInput = {
   liveProdutos?: Prisma.LiveProdutoUpdateManyWithoutLiveNestedInput
   pedidos?: Prisma.PedidoUpdateManyWithoutLiveNestedInput
   anotacoes?: Prisma.AnotacaoLiveUpdateManyWithoutLiveNestedInput
+  disparosResumo?: Prisma.DisparoResumoUpdateManyWithoutLiveNestedInput
 }
 
 export type LiveUncheckedUpdateWithoutEmpresaInput = {
@@ -822,6 +924,7 @@ export type LiveUncheckedUpdateWithoutEmpresaInput = {
   liveProdutos?: Prisma.LiveProdutoUncheckedUpdateManyWithoutLiveNestedInput
   pedidos?: Prisma.PedidoUncheckedUpdateManyWithoutLiveNestedInput
   anotacoes?: Prisma.AnotacaoLiveUncheckedUpdateManyWithoutLiveNestedInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedUpdateManyWithoutLiveNestedInput
 }
 
 export type LiveUncheckedUpdateManyWithoutEmpresaInput = {
@@ -842,12 +945,14 @@ export type LiveCountOutputType = {
   liveProdutos: number
   pedidos: number
   anotacoes: number
+  disparosResumo: number
 }
 
 export type LiveCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   liveProdutos?: boolean | LiveCountOutputTypeCountLiveProdutosArgs
   pedidos?: boolean | LiveCountOutputTypeCountPedidosArgs
   anotacoes?: boolean | LiveCountOutputTypeCountAnotacoesArgs
+  disparosResumo?: boolean | LiveCountOutputTypeCountDisparosResumoArgs
 }
 
 /**
@@ -881,6 +986,13 @@ export type LiveCountOutputTypeCountAnotacoesArgs<ExtArgs extends runtime.Types.
   where?: Prisma.AnotacaoLiveWhereInput
 }
 
+/**
+ * LiveCountOutputType without action
+ */
+export type LiveCountOutputTypeCountDisparosResumoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DisparoResumoWhereInput
+}
+
 
 export type LiveSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -894,6 +1006,7 @@ export type LiveSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   liveProdutos?: boolean | Prisma.Live$liveProdutosArgs<ExtArgs>
   pedidos?: boolean | Prisma.Live$pedidosArgs<ExtArgs>
   anotacoes?: boolean | Prisma.Live$anotacoesArgs<ExtArgs>
+  disparosResumo?: boolean | Prisma.Live$disparosResumoArgs<ExtArgs>
   _count?: boolean | Prisma.LiveCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["live"]>
 
@@ -935,6 +1048,7 @@ export type LiveInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   liveProdutos?: boolean | Prisma.Live$liveProdutosArgs<ExtArgs>
   pedidos?: boolean | Prisma.Live$pedidosArgs<ExtArgs>
   anotacoes?: boolean | Prisma.Live$anotacoesArgs<ExtArgs>
+  disparosResumo?: boolean | Prisma.Live$disparosResumoArgs<ExtArgs>
   _count?: boolean | Prisma.LiveCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LiveIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -951,6 +1065,7 @@ export type $LivePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     liveProdutos: Prisma.$LiveProdutoPayload<ExtArgs>[]
     pedidos: Prisma.$PedidoPayload<ExtArgs>[]
     anotacoes: Prisma.$AnotacaoLivePayload<ExtArgs>[]
+    disparosResumo: Prisma.$DisparoResumoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1358,6 +1473,7 @@ export interface Prisma__LiveClient<T, Null = never, ExtArgs extends runtime.Typ
   liveProdutos<T extends Prisma.Live$liveProdutosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Live$liveProdutosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveProdutoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pedidos<T extends Prisma.Live$pedidosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Live$pedidosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   anotacoes<T extends Prisma.Live$anotacoesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Live$anotacoesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnotacaoLivePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  disparosResumo<T extends Prisma.Live$disparosResumoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Live$disparosResumoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DisparoResumoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1864,6 +1980,30 @@ export type Live$anotacoesArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AnotacaoLiveScalarFieldEnum | Prisma.AnotacaoLiveScalarFieldEnum[]
+}
+
+/**
+ * Live.disparosResumo
+ */
+export type Live$disparosResumoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DisparoResumo
+   */
+  select?: Prisma.DisparoResumoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DisparoResumo
+   */
+  omit?: Prisma.DisparoResumoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DisparoResumoInclude<ExtArgs> | null
+  where?: Prisma.DisparoResumoWhereInput
+  orderBy?: Prisma.DisparoResumoOrderByWithRelationInput | Prisma.DisparoResumoOrderByWithRelationInput[]
+  cursor?: Prisma.DisparoResumoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DisparoResumoScalarFieldEnum | Prisma.DisparoResumoScalarFieldEnum[]
 }
 
 /**

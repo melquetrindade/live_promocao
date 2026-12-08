@@ -32,6 +32,21 @@ enum StatusPedido {
   CANCELADO
 }
 
+enum StatusDisparoResumo {
+  NA_FILA
+  EM_ANDAMENTO
+  CONCLUIDO
+  INTERROMPIDO
+  SESSAO_EXPIRADA
+}
+
+enum StatusEnvioResumo {
+  PENDENTE
+  ENVIADO
+  FALHOU
+  NAO_ENVIADO
+}
+
 // ================== MODELS ==================
 
 model Empresa {
@@ -58,6 +73,7 @@ model Funcionario {
   pedidosDespacho   Pedido[]        @relation("FuncionarioDespacho")
   anotacoesLive     AnotacaoLive[]
   anotacoesPedido   AnotacaoPedido[]
+  disparosResumo    DisparoResumo[]
 
   @@map("funcionario")
 }
@@ -95,6 +111,8 @@ model Cliente {
   nome      String
   instagram String  @unique
   telefone  String?
+  // Preenchido pelo worker do Instagram após o primeiro envio bem-sucedido.
+  igUserId  String? @map("ig_user_id")
 
   pedidos Pedido[]
 
@@ -115,6 +133,7 @@ model Live {
   liveProdutos LiveProduto[]
   pedidos      Pedido[]
   anotacoes    AnotacaoLive[]
+  disparosResumo DisparoResumo[]
 
   @@map("live")
 }
@@ -148,6 +167,7 @@ model Pedido {
   live                Live         @relation(fields: [liveId], references: [id])
   itens               ItemPedido[]
   anotacoes           AnotacaoPedido[]
+  enviosResumo        EnvioResumo[]
 
   @@map("pedido")
 }
@@ -191,4 +211,41 @@ model AnotacaoPedido {
   @@index([pedidoId, dataCriacao])
   @@index([funcionarioId])
   @@map("anotacao_pedido")
+}
+
+// Um disparo de resumos por Direct do Instagram, processado pelo worker Python (worker/).
+// A migration garante no máximo um disparo NA_FILA/EM_ANDAMENTO por live.
+model DisparoResumo {
+  id            Int                 @id @default(autoincrement())
+  liveId        Int                 @map("live_id")
+  funcionarioId Int                 @map("funcionario_id")
+  status        StatusDisparoResumo @default(NA_FILA)
+  erro          String?
+  criadoEm      DateTime            @default(now()) @map("criado_em")
+  iniciadoEm    DateTime?           @map("iniciado_em")
+  finalizadoEm  DateTime?           @map("finalizado_em")
+
+  live        Live          @relation(fields: [liveId], references: [id], onDelete: Cascade)
+  funcionario Funcionario   @relation(fields: [funcionarioId], references: [id])
+  envios      EnvioResumo[]
+
+  @@index([liveId, criadoEm])
+  @@index([status, criadoEm])
+  @@map("disparo_resumo")
+}
+
+model EnvioResumo {
+  id         Int               @id @default(autoincrement())
+  disparoId  Int               @map("disparo_id")
+  pedidoId   Int               @map("pedido_id")
+  status     StatusEnvioResumo @default(PENDENTE)
+  erro       String?
+  enviadoEm  DateTime?         @map("enviado_em")
+
+  disparo DisparoResumo @relation(fields: [disparoId], references: [id], onDelete: Cascade)
+  pedido  Pedido        @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+
+  @@unique([disparoId, pedidoId])
+  @@index([pedidoId, status])
+  @@map("envio_resumo")
 }

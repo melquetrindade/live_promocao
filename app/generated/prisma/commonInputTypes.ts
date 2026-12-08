@@ -307,6 +307,40 @@ export type EnumStatusPedidoWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStatusPedidoFilter<$PrismaModel>
 }
 
+export type EnumStatusDisparoResumoFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusDisparoResumo | Prisma.EnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusDisparoResumo[] | Prisma.ListEnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusDisparoResumo[] | Prisma.ListEnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusDisparoResumoFilter<$PrismaModel> | $Enums.StatusDisparoResumo
+}
+
+export type EnumStatusDisparoResumoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusDisparoResumo | Prisma.EnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusDisparoResumo[] | Prisma.ListEnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusDisparoResumo[] | Prisma.ListEnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusDisparoResumoWithAggregatesFilter<$PrismaModel> | $Enums.StatusDisparoResumo
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusDisparoResumoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusDisparoResumoFilter<$PrismaModel>
+}
+
+export type EnumStatusEnvioResumoFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusEnvioResumo | Prisma.EnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusEnvioResumo[] | Prisma.ListEnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusEnvioResumo[] | Prisma.ListEnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusEnvioResumoFilter<$PrismaModel> | $Enums.StatusEnvioResumo
+}
+
+export type EnumStatusEnvioResumoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusEnvioResumo | Prisma.EnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusEnvioResumo[] | Prisma.ListEnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusEnvioResumo[] | Prisma.ListEnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusEnvioResumoWithAggregatesFilter<$PrismaModel> | $Enums.StatusEnvioResumo
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusEnvioResumoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusEnvioResumoFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -611,6 +645,40 @@ export type NestedEnumStatusPedidoWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumStatusPedidoFilter<$PrismaModel>
   _max?: Prisma.NestedEnumStatusPedidoFilter<$PrismaModel>
+}
+
+export type NestedEnumStatusDisparoResumoFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusDisparoResumo | Prisma.EnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusDisparoResumo[] | Prisma.ListEnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusDisparoResumo[] | Prisma.ListEnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusDisparoResumoFilter<$PrismaModel> | $Enums.StatusDisparoResumo
+}
+
+export type NestedEnumStatusDisparoResumoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusDisparoResumo | Prisma.EnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusDisparoResumo[] | Prisma.ListEnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusDisparoResumo[] | Prisma.ListEnumStatusDisparoResumoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusDisparoResumoWithAggregatesFilter<$PrismaModel> | $Enums.StatusDisparoResumo
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusDisparoResumoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusDisparoResumoFilter<$PrismaModel>
+}
+
+export type NestedEnumStatusEnvioResumoFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusEnvioResumo | Prisma.EnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusEnvioResumo[] | Prisma.ListEnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusEnvioResumo[] | Prisma.ListEnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusEnvioResumoFilter<$PrismaModel> | $Enums.StatusEnvioResumo
+}
+
+export type NestedEnumStatusEnvioResumoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusEnvioResumo | Prisma.EnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusEnvioResumo[] | Prisma.ListEnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusEnvioResumo[] | Prisma.ListEnumStatusEnvioResumoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusEnvioResumoWithAggregatesFilter<$PrismaModel> | $Enums.StatusEnvioResumo
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusEnvioResumoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusEnvioResumoFilter<$PrismaModel>
 }
 
 

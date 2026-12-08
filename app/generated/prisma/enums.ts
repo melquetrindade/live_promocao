@@ -34,3 +34,24 @@ export const StatusPedido = {
 } as const
 
 export type StatusPedido = (typeof StatusPedido)[keyof typeof StatusPedido]
+
+
+export const StatusDisparoResumo = {
+  NA_FILA: 'NA_FILA',
+  EM_ANDAMENTO: 'EM_ANDAMENTO',
+  CONCLUIDO: 'CONCLUIDO',
+  INTERROMPIDO: 'INTERROMPIDO',
+  SESSAO_EXPIRADA: 'SESSAO_EXPIRADA'
+} as const
+
+export type StatusDisparoResumo = (typeof StatusDisparoResumo)[keyof typeof StatusDisparoResumo]
+
+
+export const StatusEnvioResumo = {
+  PENDENTE: 'PENDENTE',
+  ENVIADO: 'ENVIADO',
+  FALHOU: 'FALHOU',
+  NAO_ENVIADO: 'NAO_ENVIADO'
+} as const
+
+export type StatusEnvioResumo = (typeof StatusEnvioResumo)[keyof typeof StatusEnvioResumo]

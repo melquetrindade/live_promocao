@@ -12,6 +12,7 @@ import {
   Play,
   Power,
   Radio,
+  Send,
   Trash2,
 } from "lucide-react";
 import { deleteLive } from "../../_actions/delete_lives";
@@ -173,6 +174,19 @@ export function LiveCardActions({
         >
           <ClipboardList aria-hidden="true" />
           Pedidos
+        </Button>
+      )}
+
+      {status === "FECHADA" && (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="col-span-full w-full"
+          render={<Link href={`/admin/lives/resumos?id=${liveId}`} />}
+        >
+          <Send aria-hidden="true" />
+          Enviar resumos no Direct
         </Button>
       )}
 

@@ -39,6 +39,7 @@ export type ClienteMinAggregateOutputType = {
   nome: string | null
   instagram: string | null
   telefone: string | null
+  igUserId: string | null
 }
 
 export type ClienteMaxAggregateOutputType = {
@@ -46,6 +47,7 @@ export type ClienteMaxAggregateOutputType = {
   nome: string | null
   instagram: string | null
   telefone: string | null
+  igUserId: string | null
 }
 
 export type ClienteCountAggregateOutputType = {
@@ -53,6 +55,7 @@ export type ClienteCountAggregateOutputType = {
   nome: number
   instagram: number
   telefone: number
+  igUserId: number
   _all: number
 }
 
@@ -70,6 +73,7 @@ export type ClienteMinAggregateInputType = {
   nome?: true
   instagram?: true
   telefone?: true
+  igUserId?: true
 }
 
 export type ClienteMaxAggregateInputType = {
@@ -77,6 +81,7 @@ export type ClienteMaxAggregateInputType = {
   nome?: true
   instagram?: true
   telefone?: true
+  igUserId?: true
 }
 
 export type ClienteCountAggregateInputType = {
@@ -84,6 +89,7 @@ export type ClienteCountAggregateInputType = {
   nome?: true
   instagram?: true
   telefone?: true
+  igUserId?: true
   _all?: true
 }
 
@@ -178,6 +184,7 @@ export type ClienteGroupByOutputType = {
   nome: string
   instagram: string
   telefone: string | null
+  igUserId: string | null
   _count: ClienteCountAggregateOutputType | null
   _avg: ClienteAvgAggregateOutputType | null
   _sum: ClienteSumAggregateOutputType | null
@@ -208,6 +215,7 @@ export type ClienteWhereInput = {
   nome?: Prisma.StringFilter<"Cliente"> | string
   instagram?: Prisma.StringFilter<"Cliente"> | string
   telefone?: Prisma.StringNullableFilter<"Cliente"> | string | null
+  igUserId?: Prisma.StringNullableFilter<"Cliente"> | string | null
   pedidos?: Prisma.PedidoListRelationFilter
 }
 
@@ -216,6 +224,7 @@ export type ClienteOrderByWithRelationInput = {
   nome?: Prisma.SortOrder
   instagram?: Prisma.SortOrder
   telefone?: Prisma.SortOrderInput | Prisma.SortOrder
+  igUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   pedidos?: Prisma.PedidoOrderByRelationAggregateInput
 }
 
@@ -227,6 +236,7 @@ export type ClienteWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ClienteWhereInput | Prisma.ClienteWhereInput[]
   nome?: Prisma.StringFilter<"Cliente"> | string
   telefone?: Prisma.StringNullableFilter<"Cliente"> | string | null
+  igUserId?: Prisma.StringNullableFilter<"Cliente"> | string | null
   pedidos?: Prisma.PedidoListRelationFilter
 }, "id" | "instagram">
 
@@ -235,6 +245,7 @@ export type ClienteOrderByWithAggregationInput = {
   nome?: Prisma.SortOrder
   instagram?: Prisma.SortOrder
   telefone?: Prisma.SortOrderInput | Prisma.SortOrder
+  igUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ClienteCountOrderByAggregateInput
   _avg?: Prisma.ClienteAvgOrderByAggregateInput
   _max?: Prisma.ClienteMaxOrderByAggregateInput
@@ -250,12 +261,14 @@ export type ClienteScalarWhereWithAggregatesInput = {
   nome?: Prisma.StringWithAggregatesFilter<"Cliente"> | string
   instagram?: Prisma.StringWithAggregatesFilter<"Cliente"> | string
   telefone?: Prisma.StringNullableWithAggregatesFilter<"Cliente"> | string | null
+  igUserId?: Prisma.StringNullableWithAggregatesFilter<"Cliente"> | string | null
 }
 
 export type ClienteCreateInput = {
   nome: string
   instagram: string
   telefone?: string | null
+  igUserId?: string | null
   pedidos?: Prisma.PedidoCreateNestedManyWithoutClienteInput
 }
 
@@ -264,6 +277,7 @@ export type ClienteUncheckedCreateInput = {
   nome: string
   instagram: string
   telefone?: string | null
+  igUserId?: string | null
   pedidos?: Prisma.PedidoUncheckedCreateNestedManyWithoutClienteInput
 }
 
@@ -271,6 +285,7 @@ export type ClienteUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   instagram?: Prisma.StringFieldUpdateOperationsInput | string
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  igUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pedidos?: Prisma.PedidoUpdateManyWithoutClienteNestedInput
 }
 
@@ -279,6 +294,7 @@ export type ClienteUncheckedUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   instagram?: Prisma.StringFieldUpdateOperationsInput | string
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  igUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pedidos?: Prisma.PedidoUncheckedUpdateManyWithoutClienteNestedInput
 }
 
@@ -287,12 +303,14 @@ export type ClienteCreateManyInput = {
   nome: string
   instagram: string
   telefone?: string | null
+  igUserId?: string | null
 }
 
 export type ClienteUpdateManyMutationInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   instagram?: Prisma.StringFieldUpdateOperationsInput | string
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  igUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ClienteUncheckedUpdateManyInput = {
@@ -300,6 +318,7 @@ export type ClienteUncheckedUpdateManyInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   instagram?: Prisma.StringFieldUpdateOperationsInput | string
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  igUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ClienteCountOrderByAggregateInput = {
@@ -307,6 +326,7 @@ export type ClienteCountOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   instagram?: Prisma.SortOrder
   telefone?: Prisma.SortOrder
+  igUserId?: Prisma.SortOrder
 }
 
 export type ClienteAvgOrderByAggregateInput = {
@@ -318,6 +338,7 @@ export type ClienteMaxOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   instagram?: Prisma.SortOrder
   telefone?: Prisma.SortOrder
+  igUserId?: Prisma.SortOrder
 }
 
 export type ClienteMinOrderByAggregateInput = {
@@ -325,6 +346,7 @@ export type ClienteMinOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   instagram?: Prisma.SortOrder
   telefone?: Prisma.SortOrder
+  igUserId?: Prisma.SortOrder
 }
 
 export type ClienteSumOrderByAggregateInput = {
@@ -354,6 +376,7 @@ export type ClienteCreateWithoutPedidosInput = {
   nome: string
   instagram: string
   telefone?: string | null
+  igUserId?: string | null
 }
 
 export type ClienteUncheckedCreateWithoutPedidosInput = {
@@ -361,6 +384,7 @@ export type ClienteUncheckedCreateWithoutPedidosInput = {
   nome: string
   instagram: string
   telefone?: string | null
+  igUserId?: string | null
 }
 
 export type ClienteCreateOrConnectWithoutPedidosInput = {
@@ -383,6 +407,7 @@ export type ClienteUpdateWithoutPedidosInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   instagram?: Prisma.StringFieldUpdateOperationsInput | string
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  igUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ClienteUncheckedUpdateWithoutPedidosInput = {
@@ -390,6 +415,7 @@ export type ClienteUncheckedUpdateWithoutPedidosInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   instagram?: Prisma.StringFieldUpdateOperationsInput | string
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  igUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -428,6 +454,7 @@ export type ClienteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   nome?: boolean
   instagram?: boolean
   telefone?: boolean
+  igUserId?: boolean
   pedidos?: boolean | Prisma.Cliente$pedidosArgs<ExtArgs>
   _count?: boolean | Prisma.ClienteCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cliente"]>
@@ -437,6 +464,7 @@ export type ClienteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   nome?: boolean
   instagram?: boolean
   telefone?: boolean
+  igUserId?: boolean
 }, ExtArgs["result"]["cliente"]>
 
 export type ClienteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -444,6 +472,7 @@ export type ClienteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   nome?: boolean
   instagram?: boolean
   telefone?: boolean
+  igUserId?: boolean
 }, ExtArgs["result"]["cliente"]>
 
 export type ClienteSelectScalar = {
@@ -451,9 +480,10 @@ export type ClienteSelectScalar = {
   nome?: boolean
   instagram?: boolean
   telefone?: boolean
+  igUserId?: boolean
 }
 
-export type ClienteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "instagram" | "telefone", ExtArgs["result"]["cliente"]>
+export type ClienteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "instagram" | "telefone" | "igUserId", ExtArgs["result"]["cliente"]>
 export type ClienteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | Prisma.Cliente$pedidosArgs<ExtArgs>
   _count?: boolean | Prisma.ClienteCountOutputTypeDefaultArgs<ExtArgs>
@@ -471,6 +501,7 @@ export type $ClientePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     nome: string
     instagram: string
     telefone: string | null
+    igUserId: string | null
   }, ExtArgs["result"]["cliente"]>
   composites: {}
 }
@@ -899,6 +930,7 @@ export interface ClienteFieldRefs {
   readonly nome: Prisma.FieldRef<"Cliente", 'String'>
   readonly instagram: Prisma.FieldRef<"Cliente", 'String'>
   readonly telefone: Prisma.FieldRef<"Cliente", 'String'>
+  readonly igUserId: Prisma.FieldRef<"Cliente", 'String'>
 }
     
 

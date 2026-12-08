@@ -407,7 +407,9 @@ export const ModelName = {
   Pedido: 'Pedido',
   ItemPedido: 'ItemPedido',
   AnotacaoLive: 'AnotacaoLive',
-  AnotacaoPedido: 'AnotacaoPedido'
+  AnotacaoPedido: 'AnotacaoPedido',
+  DisparoResumo: 'DisparoResumo',
+  EnvioResumo: 'EnvioResumo'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -423,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "empresa" | "funcionario" | "credencial" | "produto" | "cliente" | "live" | "liveProduto" | "pedido" | "itemPedido" | "anotacaoLive" | "anotacaoPedido"
+    modelProps: "empresa" | "funcionario" | "credencial" | "produto" | "cliente" | "live" | "liveProduto" | "pedido" | "itemPedido" | "anotacaoLive" | "anotacaoPedido" | "disparoResumo" | "envioResumo"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1241,6 +1243,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DisparoResumo: {
+      payload: Prisma.$DisparoResumoPayload<ExtArgs>
+      fields: Prisma.DisparoResumoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DisparoResumoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisparoResumoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DisparoResumoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisparoResumoPayload>
+        }
+        findFirst: {
+          args: Prisma.DisparoResumoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisparoResumoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DisparoResumoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisparoResumoPayload>
+        }
+        findMany: {
+          args: Prisma.DisparoResumoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisparoResumoPayload>[]
+        }
+        create: {
+          args: Prisma.DisparoResumoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisparoResumoPayload>
+        }
+        createMany: {
+          args: Prisma.DisparoResumoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DisparoResumoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisparoResumoPayload>[]
+        }
+        delete: {
+          args: Prisma.DisparoResumoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisparoResumoPayload>
+        }
+        update: {
+          args: Prisma.DisparoResumoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisparoResumoPayload>
+        }
+        deleteMany: {
+          args: Prisma.DisparoResumoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DisparoResumoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DisparoResumoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisparoResumoPayload>[]
+        }
+        upsert: {
+          args: Prisma.DisparoResumoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisparoResumoPayload>
+        }
+        aggregate: {
+          args: Prisma.DisparoResumoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDisparoResumo>
+        }
+        groupBy: {
+          args: Prisma.DisparoResumoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DisparoResumoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DisparoResumoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DisparoResumoCountAggregateOutputType> | number
+        }
+      }
+    }
+    EnvioResumo: {
+      payload: Prisma.$EnvioResumoPayload<ExtArgs>
+      fields: Prisma.EnvioResumoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EnvioResumoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnvioResumoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EnvioResumoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnvioResumoPayload>
+        }
+        findFirst: {
+          args: Prisma.EnvioResumoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnvioResumoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EnvioResumoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnvioResumoPayload>
+        }
+        findMany: {
+          args: Prisma.EnvioResumoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnvioResumoPayload>[]
+        }
+        create: {
+          args: Prisma.EnvioResumoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnvioResumoPayload>
+        }
+        createMany: {
+          args: Prisma.EnvioResumoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EnvioResumoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnvioResumoPayload>[]
+        }
+        delete: {
+          args: Prisma.EnvioResumoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnvioResumoPayload>
+        }
+        update: {
+          args: Prisma.EnvioResumoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnvioResumoPayload>
+        }
+        deleteMany: {
+          args: Prisma.EnvioResumoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EnvioResumoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EnvioResumoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnvioResumoPayload>[]
+        }
+        upsert: {
+          args: Prisma.EnvioResumoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EnvioResumoPayload>
+        }
+        aggregate: {
+          args: Prisma.EnvioResumoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEnvioResumo>
+        }
+        groupBy: {
+          args: Prisma.EnvioResumoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EnvioResumoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EnvioResumoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EnvioResumoCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1328,7 +1478,8 @@ export const ClienteScalarFieldEnum = {
   id: 'id',
   nome: 'nome',
   instagram: 'instagram',
-  telefone: 'telefone'
+  telefone: 'telefone',
+  igUserId: 'igUserId'
 } as const
 
 export type ClienteScalarFieldEnum = (typeof ClienteScalarFieldEnum)[keyof typeof ClienteScalarFieldEnum]
@@ -1402,6 +1553,32 @@ export const AnotacaoPedidoScalarFieldEnum = {
 } as const
 
 export type AnotacaoPedidoScalarFieldEnum = (typeof AnotacaoPedidoScalarFieldEnum)[keyof typeof AnotacaoPedidoScalarFieldEnum]
+
+
+export const DisparoResumoScalarFieldEnum = {
+  id: 'id',
+  liveId: 'liveId',
+  funcionarioId: 'funcionarioId',
+  status: 'status',
+  erro: 'erro',
+  criadoEm: 'criadoEm',
+  iniciadoEm: 'iniciadoEm',
+  finalizadoEm: 'finalizadoEm'
+} as const
+
+export type DisparoResumoScalarFieldEnum = (typeof DisparoResumoScalarFieldEnum)[keyof typeof DisparoResumoScalarFieldEnum]
+
+
+export const EnvioResumoScalarFieldEnum = {
+  id: 'id',
+  disparoId: 'disparoId',
+  pedidoId: 'pedidoId',
+  status: 'status',
+  erro: 'erro',
+  enviadoEm: 'enviadoEm'
+} as const
+
+export type EnvioResumoScalarFieldEnum = (typeof EnvioResumoScalarFieldEnum)[keyof typeof EnvioResumoScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1536,6 +1713,34 @@ export type EnumStatusPedidoFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'StatusPedido[]'
  */
 export type ListEnumStatusPedidoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusPedido[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusDisparoResumo'
+ */
+export type EnumStatusDisparoResumoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusDisparoResumo'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusDisparoResumo[]'
+ */
+export type ListEnumStatusDisparoResumoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusDisparoResumo[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusEnvioResumo'
+ */
+export type EnumStatusEnvioResumoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusEnvioResumo'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusEnvioResumo[]'
+ */
+export type ListEnumStatusEnvioResumoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusEnvioResumo[]'>
     
 
 
@@ -1714,6 +1919,8 @@ export type GlobalOmitConfig = {
   itemPedido?: Prisma.ItemPedidoOmit
   anotacaoLive?: Prisma.AnotacaoLiveOmit
   anotacaoPedido?: Prisma.AnotacaoPedidoOmit
+  disparoResumo?: Prisma.DisparoResumoOmit
+  envioResumo?: Prisma.EnvioResumoOmit
 }
 
 /* Types for Logging */

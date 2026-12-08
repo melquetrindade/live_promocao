@@ -225,6 +225,7 @@ export type FuncionarioWhereInput = {
   pedidosDespacho?: Prisma.PedidoListRelationFilter
   anotacoesLive?: Prisma.AnotacaoLiveListRelationFilter
   anotacoesPedido?: Prisma.AnotacaoPedidoListRelationFilter
+  disparosResumo?: Prisma.DisparoResumoListRelationFilter
 }
 
 export type FuncionarioOrderByWithRelationInput = {
@@ -238,6 +239,7 @@ export type FuncionarioOrderByWithRelationInput = {
   pedidosDespacho?: Prisma.PedidoOrderByRelationAggregateInput
   anotacoesLive?: Prisma.AnotacaoLiveOrderByRelationAggregateInput
   anotacoesPedido?: Prisma.AnotacaoPedidoOrderByRelationAggregateInput
+  disparosResumo?: Prisma.DisparoResumoOrderByRelationAggregateInput
 }
 
 export type FuncionarioWhereUniqueInput = Prisma.AtLeast<{
@@ -254,6 +256,7 @@ export type FuncionarioWhereUniqueInput = Prisma.AtLeast<{
   pedidosDespacho?: Prisma.PedidoListRelationFilter
   anotacoesLive?: Prisma.AnotacaoLiveListRelationFilter
   anotacoesPedido?: Prisma.AnotacaoPedidoListRelationFilter
+  disparosResumo?: Prisma.DisparoResumoListRelationFilter
 }, "id" | "nome">
 
 export type FuncionarioOrderByWithAggregationInput = {
@@ -289,6 +292,7 @@ export type FuncionarioCreateInput = {
   pedidosDespacho?: Prisma.PedidoCreateNestedManyWithoutFuncionarioDespachoInput
   anotacoesLive?: Prisma.AnotacaoLiveCreateNestedManyWithoutFuncionarioInput
   anotacoesPedido?: Prisma.AnotacaoPedidoCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioUncheckedCreateInput = {
@@ -301,6 +305,7 @@ export type FuncionarioUncheckedCreateInput = {
   pedidosDespacho?: Prisma.PedidoUncheckedCreateNestedManyWithoutFuncionarioDespachoInput
   anotacoesLive?: Prisma.AnotacaoLiveUncheckedCreateNestedManyWithoutFuncionarioInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioUpdateInput = {
@@ -312,6 +317,7 @@ export type FuncionarioUpdateInput = {
   pedidosDespacho?: Prisma.PedidoUpdateManyWithoutFuncionarioDespachoNestedInput
   anotacoesLive?: Prisma.AnotacaoLiveUpdateManyWithoutFuncionarioNestedInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioUncheckedUpdateInput = {
@@ -324,6 +330,7 @@ export type FuncionarioUncheckedUpdateInput = {
   pedidosDespacho?: Prisma.PedidoUncheckedUpdateManyWithoutFuncionarioDespachoNestedInput
   anotacoesLive?: Prisma.AnotacaoLiveUncheckedUpdateManyWithoutFuncionarioNestedInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioCreateManyInput = {
@@ -506,6 +513,20 @@ export type FuncionarioUpdateOneRequiredWithoutAnotacoesPedidoNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FuncionarioUpdateToOneWithWhereWithoutAnotacoesPedidoInput, Prisma.FuncionarioUpdateWithoutAnotacoesPedidoInput>, Prisma.FuncionarioUncheckedUpdateWithoutAnotacoesPedidoInput>
 }
 
+export type FuncionarioCreateNestedOneWithoutDisparosResumoInput = {
+  create?: Prisma.XOR<Prisma.FuncionarioCreateWithoutDisparosResumoInput, Prisma.FuncionarioUncheckedCreateWithoutDisparosResumoInput>
+  connectOrCreate?: Prisma.FuncionarioCreateOrConnectWithoutDisparosResumoInput
+  connect?: Prisma.FuncionarioWhereUniqueInput
+}
+
+export type FuncionarioUpdateOneRequiredWithoutDisparosResumoNestedInput = {
+  create?: Prisma.XOR<Prisma.FuncionarioCreateWithoutDisparosResumoInput, Prisma.FuncionarioUncheckedCreateWithoutDisparosResumoInput>
+  connectOrCreate?: Prisma.FuncionarioCreateOrConnectWithoutDisparosResumoInput
+  upsert?: Prisma.FuncionarioUpsertWithoutDisparosResumoInput
+  connect?: Prisma.FuncionarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FuncionarioUpdateToOneWithWhereWithoutDisparosResumoInput, Prisma.FuncionarioUpdateWithoutDisparosResumoInput>, Prisma.FuncionarioUncheckedUpdateWithoutDisparosResumoInput>
+}
+
 export type FuncionarioCreateWithoutEmpresaInput = {
   nome: string
   status?: $Enums.StatusFuncionario
@@ -514,6 +535,7 @@ export type FuncionarioCreateWithoutEmpresaInput = {
   pedidosDespacho?: Prisma.PedidoCreateNestedManyWithoutFuncionarioDespachoInput
   anotacoesLive?: Prisma.AnotacaoLiveCreateNestedManyWithoutFuncionarioInput
   anotacoesPedido?: Prisma.AnotacaoPedidoCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioUncheckedCreateWithoutEmpresaInput = {
@@ -525,6 +547,7 @@ export type FuncionarioUncheckedCreateWithoutEmpresaInput = {
   pedidosDespacho?: Prisma.PedidoUncheckedCreateNestedManyWithoutFuncionarioDespachoInput
   anotacoesLive?: Prisma.AnotacaoLiveUncheckedCreateNestedManyWithoutFuncionarioInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioCreateOrConnectWithoutEmpresaInput = {
@@ -572,6 +595,7 @@ export type FuncionarioCreateWithoutCredencialInput = {
   pedidosDespacho?: Prisma.PedidoCreateNestedManyWithoutFuncionarioDespachoInput
   anotacoesLive?: Prisma.AnotacaoLiveCreateNestedManyWithoutFuncionarioInput
   anotacoesPedido?: Prisma.AnotacaoPedidoCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioUncheckedCreateWithoutCredencialInput = {
@@ -583,6 +607,7 @@ export type FuncionarioUncheckedCreateWithoutCredencialInput = {
   pedidosDespacho?: Prisma.PedidoUncheckedCreateNestedManyWithoutFuncionarioDespachoInput
   anotacoesLive?: Prisma.AnotacaoLiveUncheckedCreateNestedManyWithoutFuncionarioInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioCreateOrConnectWithoutCredencialInput = {
@@ -609,6 +634,7 @@ export type FuncionarioUpdateWithoutCredencialInput = {
   pedidosDespacho?: Prisma.PedidoUpdateManyWithoutFuncionarioDespachoNestedInput
   anotacoesLive?: Prisma.AnotacaoLiveUpdateManyWithoutFuncionarioNestedInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioUncheckedUpdateWithoutCredencialInput = {
@@ -620,6 +646,7 @@ export type FuncionarioUncheckedUpdateWithoutCredencialInput = {
   pedidosDespacho?: Prisma.PedidoUncheckedUpdateManyWithoutFuncionarioDespachoNestedInput
   anotacoesLive?: Prisma.AnotacaoLiveUncheckedUpdateManyWithoutFuncionarioNestedInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioCreateWithoutPedidosDespachoInput = {
@@ -630,6 +657,7 @@ export type FuncionarioCreateWithoutPedidosDespachoInput = {
   credencial?: Prisma.CredencialCreateNestedOneWithoutFuncionarioInput
   anotacoesLive?: Prisma.AnotacaoLiveCreateNestedManyWithoutFuncionarioInput
   anotacoesPedido?: Prisma.AnotacaoPedidoCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioUncheckedCreateWithoutPedidosDespachoInput = {
@@ -641,6 +669,7 @@ export type FuncionarioUncheckedCreateWithoutPedidosDespachoInput = {
   credencial?: Prisma.CredencialUncheckedCreateNestedOneWithoutFuncionarioInput
   anotacoesLive?: Prisma.AnotacaoLiveUncheckedCreateNestedManyWithoutFuncionarioInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioCreateOrConnectWithoutPedidosDespachoInput = {
@@ -667,6 +696,7 @@ export type FuncionarioUpdateWithoutPedidosDespachoInput = {
   credencial?: Prisma.CredencialUpdateOneWithoutFuncionarioNestedInput
   anotacoesLive?: Prisma.AnotacaoLiveUpdateManyWithoutFuncionarioNestedInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioUncheckedUpdateWithoutPedidosDespachoInput = {
@@ -678,6 +708,7 @@ export type FuncionarioUncheckedUpdateWithoutPedidosDespachoInput = {
   credencial?: Prisma.CredencialUncheckedUpdateOneWithoutFuncionarioNestedInput
   anotacoesLive?: Prisma.AnotacaoLiveUncheckedUpdateManyWithoutFuncionarioNestedInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioCreateWithoutAnotacoesLiveInput = {
@@ -688,6 +719,7 @@ export type FuncionarioCreateWithoutAnotacoesLiveInput = {
   credencial?: Prisma.CredencialCreateNestedOneWithoutFuncionarioInput
   pedidosDespacho?: Prisma.PedidoCreateNestedManyWithoutFuncionarioDespachoInput
   anotacoesPedido?: Prisma.AnotacaoPedidoCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioUncheckedCreateWithoutAnotacoesLiveInput = {
@@ -699,6 +731,7 @@ export type FuncionarioUncheckedCreateWithoutAnotacoesLiveInput = {
   credencial?: Prisma.CredencialUncheckedCreateNestedOneWithoutFuncionarioInput
   pedidosDespacho?: Prisma.PedidoUncheckedCreateNestedManyWithoutFuncionarioDespachoInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioCreateOrConnectWithoutAnotacoesLiveInput = {
@@ -725,6 +758,7 @@ export type FuncionarioUpdateWithoutAnotacoesLiveInput = {
   credencial?: Prisma.CredencialUpdateOneWithoutFuncionarioNestedInput
   pedidosDespacho?: Prisma.PedidoUpdateManyWithoutFuncionarioDespachoNestedInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioUncheckedUpdateWithoutAnotacoesLiveInput = {
@@ -736,6 +770,7 @@ export type FuncionarioUncheckedUpdateWithoutAnotacoesLiveInput = {
   credencial?: Prisma.CredencialUncheckedUpdateOneWithoutFuncionarioNestedInput
   pedidosDespacho?: Prisma.PedidoUncheckedUpdateManyWithoutFuncionarioDespachoNestedInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioCreateWithoutAnotacoesPedidoInput = {
@@ -746,6 +781,7 @@ export type FuncionarioCreateWithoutAnotacoesPedidoInput = {
   credencial?: Prisma.CredencialCreateNestedOneWithoutFuncionarioInput
   pedidosDespacho?: Prisma.PedidoCreateNestedManyWithoutFuncionarioDespachoInput
   anotacoesLive?: Prisma.AnotacaoLiveCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioUncheckedCreateWithoutAnotacoesPedidoInput = {
@@ -757,6 +793,7 @@ export type FuncionarioUncheckedCreateWithoutAnotacoesPedidoInput = {
   credencial?: Prisma.CredencialUncheckedCreateNestedOneWithoutFuncionarioInput
   pedidosDespacho?: Prisma.PedidoUncheckedCreateNestedManyWithoutFuncionarioDespachoInput
   anotacoesLive?: Prisma.AnotacaoLiveUncheckedCreateNestedManyWithoutFuncionarioInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedCreateNestedManyWithoutFuncionarioInput
 }
 
 export type FuncionarioCreateOrConnectWithoutAnotacoesPedidoInput = {
@@ -783,6 +820,7 @@ export type FuncionarioUpdateWithoutAnotacoesPedidoInput = {
   credencial?: Prisma.CredencialUpdateOneWithoutFuncionarioNestedInput
   pedidosDespacho?: Prisma.PedidoUpdateManyWithoutFuncionarioDespachoNestedInput
   anotacoesLive?: Prisma.AnotacaoLiveUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioUncheckedUpdateWithoutAnotacoesPedidoInput = {
@@ -794,6 +832,69 @@ export type FuncionarioUncheckedUpdateWithoutAnotacoesPedidoInput = {
   credencial?: Prisma.CredencialUncheckedUpdateOneWithoutFuncionarioNestedInput
   pedidosDespacho?: Prisma.PedidoUncheckedUpdateManyWithoutFuncionarioDespachoNestedInput
   anotacoesLive?: Prisma.AnotacaoLiveUncheckedUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedUpdateManyWithoutFuncionarioNestedInput
+}
+
+export type FuncionarioCreateWithoutDisparosResumoInput = {
+  nome: string
+  status?: $Enums.StatusFuncionario
+  cargo: string
+  empresa: Prisma.EmpresaCreateNestedOneWithoutFuncionariosInput
+  credencial?: Prisma.CredencialCreateNestedOneWithoutFuncionarioInput
+  pedidosDespacho?: Prisma.PedidoCreateNestedManyWithoutFuncionarioDespachoInput
+  anotacoesLive?: Prisma.AnotacaoLiveCreateNestedManyWithoutFuncionarioInput
+  anotacoesPedido?: Prisma.AnotacaoPedidoCreateNestedManyWithoutFuncionarioInput
+}
+
+export type FuncionarioUncheckedCreateWithoutDisparosResumoInput = {
+  id?: number
+  nome: string
+  status?: $Enums.StatusFuncionario
+  cargo: string
+  empresaId: number
+  credencial?: Prisma.CredencialUncheckedCreateNestedOneWithoutFuncionarioInput
+  pedidosDespacho?: Prisma.PedidoUncheckedCreateNestedManyWithoutFuncionarioDespachoInput
+  anotacoesLive?: Prisma.AnotacaoLiveUncheckedCreateNestedManyWithoutFuncionarioInput
+  anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedCreateNestedManyWithoutFuncionarioInput
+}
+
+export type FuncionarioCreateOrConnectWithoutDisparosResumoInput = {
+  where: Prisma.FuncionarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.FuncionarioCreateWithoutDisparosResumoInput, Prisma.FuncionarioUncheckedCreateWithoutDisparosResumoInput>
+}
+
+export type FuncionarioUpsertWithoutDisparosResumoInput = {
+  update: Prisma.XOR<Prisma.FuncionarioUpdateWithoutDisparosResumoInput, Prisma.FuncionarioUncheckedUpdateWithoutDisparosResumoInput>
+  create: Prisma.XOR<Prisma.FuncionarioCreateWithoutDisparosResumoInput, Prisma.FuncionarioUncheckedCreateWithoutDisparosResumoInput>
+  where?: Prisma.FuncionarioWhereInput
+}
+
+export type FuncionarioUpdateToOneWithWhereWithoutDisparosResumoInput = {
+  where?: Prisma.FuncionarioWhereInput
+  data: Prisma.XOR<Prisma.FuncionarioUpdateWithoutDisparosResumoInput, Prisma.FuncionarioUncheckedUpdateWithoutDisparosResumoInput>
+}
+
+export type FuncionarioUpdateWithoutDisparosResumoInput = {
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFuncionarioFieldUpdateOperationsInput | $Enums.StatusFuncionario
+  cargo?: Prisma.StringFieldUpdateOperationsInput | string
+  empresa?: Prisma.EmpresaUpdateOneRequiredWithoutFuncionariosNestedInput
+  credencial?: Prisma.CredencialUpdateOneWithoutFuncionarioNestedInput
+  pedidosDespacho?: Prisma.PedidoUpdateManyWithoutFuncionarioDespachoNestedInput
+  anotacoesLive?: Prisma.AnotacaoLiveUpdateManyWithoutFuncionarioNestedInput
+  anotacoesPedido?: Prisma.AnotacaoPedidoUpdateManyWithoutFuncionarioNestedInput
+}
+
+export type FuncionarioUncheckedUpdateWithoutDisparosResumoInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFuncionarioFieldUpdateOperationsInput | $Enums.StatusFuncionario
+  cargo?: Prisma.StringFieldUpdateOperationsInput | string
+  empresaId?: Prisma.IntFieldUpdateOperationsInput | number
+  credencial?: Prisma.CredencialUncheckedUpdateOneWithoutFuncionarioNestedInput
+  pedidosDespacho?: Prisma.PedidoUncheckedUpdateManyWithoutFuncionarioDespachoNestedInput
+  anotacoesLive?: Prisma.AnotacaoLiveUncheckedUpdateManyWithoutFuncionarioNestedInput
+  anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioCreateManyEmpresaInput = {
@@ -811,6 +912,7 @@ export type FuncionarioUpdateWithoutEmpresaInput = {
   pedidosDespacho?: Prisma.PedidoUpdateManyWithoutFuncionarioDespachoNestedInput
   anotacoesLive?: Prisma.AnotacaoLiveUpdateManyWithoutFuncionarioNestedInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioUncheckedUpdateWithoutEmpresaInput = {
@@ -822,6 +924,7 @@ export type FuncionarioUncheckedUpdateWithoutEmpresaInput = {
   pedidosDespacho?: Prisma.PedidoUncheckedUpdateManyWithoutFuncionarioDespachoNestedInput
   anotacoesLive?: Prisma.AnotacaoLiveUncheckedUpdateManyWithoutFuncionarioNestedInput
   anotacoesPedido?: Prisma.AnotacaoPedidoUncheckedUpdateManyWithoutFuncionarioNestedInput
+  disparosResumo?: Prisma.DisparoResumoUncheckedUpdateManyWithoutFuncionarioNestedInput
 }
 
 export type FuncionarioUncheckedUpdateManyWithoutEmpresaInput = {
@@ -840,12 +943,14 @@ export type FuncionarioCountOutputType = {
   pedidosDespacho: number
   anotacoesLive: number
   anotacoesPedido: number
+  disparosResumo: number
 }
 
 export type FuncionarioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidosDespacho?: boolean | FuncionarioCountOutputTypeCountPedidosDespachoArgs
   anotacoesLive?: boolean | FuncionarioCountOutputTypeCountAnotacoesLiveArgs
   anotacoesPedido?: boolean | FuncionarioCountOutputTypeCountAnotacoesPedidoArgs
+  disparosResumo?: boolean | FuncionarioCountOutputTypeCountDisparosResumoArgs
 }
 
 /**
@@ -879,6 +984,13 @@ export type FuncionarioCountOutputTypeCountAnotacoesPedidoArgs<ExtArgs extends r
   where?: Prisma.AnotacaoPedidoWhereInput
 }
 
+/**
+ * FuncionarioCountOutputType without action
+ */
+export type FuncionarioCountOutputTypeCountDisparosResumoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DisparoResumoWhereInput
+}
+
 
 export type FuncionarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -891,6 +1003,7 @@ export type FuncionarioSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   pedidosDespacho?: boolean | Prisma.Funcionario$pedidosDespachoArgs<ExtArgs>
   anotacoesLive?: boolean | Prisma.Funcionario$anotacoesLiveArgs<ExtArgs>
   anotacoesPedido?: boolean | Prisma.Funcionario$anotacoesPedidoArgs<ExtArgs>
+  disparosResumo?: boolean | Prisma.Funcionario$disparosResumoArgs<ExtArgs>
   _count?: boolean | Prisma.FuncionarioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["funcionario"]>
 
@@ -927,6 +1040,7 @@ export type FuncionarioInclude<ExtArgs extends runtime.Types.Extensions.Internal
   pedidosDespacho?: boolean | Prisma.Funcionario$pedidosDespachoArgs<ExtArgs>
   anotacoesLive?: boolean | Prisma.Funcionario$anotacoesLiveArgs<ExtArgs>
   anotacoesPedido?: boolean | Prisma.Funcionario$anotacoesPedidoArgs<ExtArgs>
+  disparosResumo?: boolean | Prisma.Funcionario$disparosResumoArgs<ExtArgs>
   _count?: boolean | Prisma.FuncionarioCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FuncionarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -944,6 +1058,7 @@ export type $FuncionarioPayload<ExtArgs extends runtime.Types.Extensions.Interna
     pedidosDespacho: Prisma.$PedidoPayload<ExtArgs>[]
     anotacoesLive: Prisma.$AnotacaoLivePayload<ExtArgs>[]
     anotacoesPedido: Prisma.$AnotacaoPedidoPayload<ExtArgs>[]
+    disparosResumo: Prisma.$DisparoResumoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1350,6 +1465,7 @@ export interface Prisma__FuncionarioClient<T, Null = never, ExtArgs extends runt
   pedidosDespacho<T extends Prisma.Funcionario$pedidosDespachoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Funcionario$pedidosDespachoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   anotacoesLive<T extends Prisma.Funcionario$anotacoesLiveArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Funcionario$anotacoesLiveArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnotacaoLivePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   anotacoesPedido<T extends Prisma.Funcionario$anotacoesPedidoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Funcionario$anotacoesPedidoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnotacaoPedidoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  disparosResumo<T extends Prisma.Funcionario$disparosResumoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Funcionario$disparosResumoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DisparoResumoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1873,6 +1989,30 @@ export type Funcionario$anotacoesPedidoArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.AnotacaoPedidoScalarFieldEnum | Prisma.AnotacaoPedidoScalarFieldEnum[]
+}
+
+/**
+ * Funcionario.disparosResumo
+ */
+export type Funcionario$disparosResumoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DisparoResumo
+   */
+  select?: Prisma.DisparoResumoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DisparoResumo
+   */
+  omit?: Prisma.DisparoResumoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DisparoResumoInclude<ExtArgs> | null
+  where?: Prisma.DisparoResumoWhereInput
+  orderBy?: Prisma.DisparoResumoOrderByWithRelationInput | Prisma.DisparoResumoOrderByWithRelationInput[]
+  cursor?: Prisma.DisparoResumoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DisparoResumoScalarFieldEnum | Prisma.DisparoResumoScalarFieldEnum[]
 }
 
 /**

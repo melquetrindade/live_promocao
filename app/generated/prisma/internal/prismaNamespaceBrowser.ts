@@ -61,7 +61,9 @@ export const ModelName = {
   Pedido: 'Pedido',
   ItemPedido: 'ItemPedido',
   AnotacaoLive: 'AnotacaoLive',
-  AnotacaoPedido: 'AnotacaoPedido'
+  AnotacaoPedido: 'AnotacaoPedido',
+  DisparoResumo: 'DisparoResumo',
+  EnvioResumo: 'EnvioResumo'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -128,7 +130,8 @@ export const ClienteScalarFieldEnum = {
   id: 'id',
   nome: 'nome',
   instagram: 'instagram',
-  telefone: 'telefone'
+  telefone: 'telefone',
+  igUserId: 'igUserId'
 } as const
 
 export type ClienteScalarFieldEnum = (typeof ClienteScalarFieldEnum)[keyof typeof ClienteScalarFieldEnum]
@@ -202,6 +205,32 @@ export const AnotacaoPedidoScalarFieldEnum = {
 } as const
 
 export type AnotacaoPedidoScalarFieldEnum = (typeof AnotacaoPedidoScalarFieldEnum)[keyof typeof AnotacaoPedidoScalarFieldEnum]
+
+
+export const DisparoResumoScalarFieldEnum = {
+  id: 'id',
+  liveId: 'liveId',
+  funcionarioId: 'funcionarioId',
+  status: 'status',
+  erro: 'erro',
+  criadoEm: 'criadoEm',
+  iniciadoEm: 'iniciadoEm',
+  finalizadoEm: 'finalizadoEm'
+} as const
+
+export type DisparoResumoScalarFieldEnum = (typeof DisparoResumoScalarFieldEnum)[keyof typeof DisparoResumoScalarFieldEnum]
+
+
+export const EnvioResumoScalarFieldEnum = {
+  id: 'id',
+  disparoId: 'disparoId',
+  pedidoId: 'pedidoId',
+  status: 'status',
+  erro: 'erro',
+  enviadoEm: 'enviadoEm'
+} as const
+
+export type EnvioResumoScalarFieldEnum = (typeof EnvioResumoScalarFieldEnum)[keyof typeof EnvioResumoScalarFieldEnum]
 
 
 export const SortOrder = {

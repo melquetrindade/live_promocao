@@ -72,3 +72,13 @@ export type AnotacaoLive = Prisma.AnotacaoLiveModel
  * 
  */
 export type AnotacaoPedido = Prisma.AnotacaoPedidoModel
+/**
+ * Model DisparoResumo
+ * 
+ */
+export type DisparoResumo = Prisma.DisparoResumoModel
+/**
+ * Model EnvioResumo
+ * 
+ */
+export type EnvioResumo = Prisma.EnvioResumoModel
