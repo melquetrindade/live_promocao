@@ -1,12 +1,38 @@
+import { Suspense, type ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { getAuthenticatedFuncionario } from "../_lib/auth";
 import { OperacionalSidebar } from "./operacional-sidebar";
 
-export default async function OperacionalLayout({
+// O login é lido do cookie a cada requisição: com Cache Components, isso
+// precisa ficar dentro de um <Suspense> (mesmo padrão do layout de /admin).
+export default function OperacionalLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
+  return (
+    <Suspense
+      fallback={
+        <main
+          aria-busy="true"
+          className="min-h-screen bg-background px-6 py-10"
+        >
+          <p className="mx-auto max-w-5xl text-muted-foreground">
+            Carregando tela operacional...
+          </p>
+        </main>
+      }
+    >
+      <AuthenticatedOperacionalLayout>{children}</AuthenticatedOperacionalLayout>
+    </Suspense>
+  );
+}
+
+async function AuthenticatedOperacionalLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const employee = await getAuthenticatedFuncionario();
 
   if (!employee) {

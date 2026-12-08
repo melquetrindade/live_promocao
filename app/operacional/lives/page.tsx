@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { db } from "../../_lib/prisma";
 import { syncLiveStatuses } from "../../_lib/sync-live-statuses";
 import { ClipboardList } from "lucide-react";
@@ -29,6 +30,8 @@ export default function OperacionalLivesPage() {
 }
 
 async function AuthenticatedOperacionalLives() {
+  // Lê o horário atual e grava no banco: precisa rodar a cada requisição, nunca no build.
+  await connection();
   await syncLiveStatuses();
 
   const lives = await db.live.findMany({
